@@ -3,604 +3,494 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kenga Omega Ventures - Loan Application</title>
+<title>KengaOmega Ventures — Smart Loans. Better Tomorrow.</title>
 <style>
-:root{--gold:#c9a84c;--navy:#0d1f4e;--navydark:#07112e;--navy2:#112459;--text:#f0f0f0;--muted:#8a9cc7;--border:#1e3070;--red:#e05555;--green:#4caf7d;--orange:#e07d30}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--navydark);color:var(--text);min-height:100vh;padding:20px}
-.wrap{max-width:760px;margin:0 auto}
-.header{text-align:center;padding:30px 20px 24px;border-bottom:2px solid var(--gold);margin-bottom:30px}
-.logo{width:52px;height:52px;background:var(--gold);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:900;color:var(--navydark);font-size:20px;letter-spacing:-1px;margin-bottom:12px}
-.header h1{color:var(--text);font-size:22px;font-weight:800;letter-spacing:1px}
-.header h1 span{color:var(--gold)}
-.header p{color:var(--muted);font-size:13px;margin-top:4px;letter-spacing:1px}
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0d1f4e;--navydark:#07112e;--navy2:#112459;
+  --gold:#c9a84c;--goldlight:#e2c07a;--white:#ffffff;
+  --text:#333;--muted:#666;--light:#f8f9ff;--border:#e0e4f0;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:#fff;}
 
-/* Progress */
-.progress{display:flex;gap:4px;margin-bottom:28px}
-.pbar{flex:1;height:5px;border-radius:3px;background:var(--border);transition:background .3s}
-.pbar.done{background:var(--gold)}
-.step-label{color:var(--muted);font-size:12px;text-align:center;margin-bottom:20px}
-.step-label span{color:var(--gold);font-weight:700}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--navy);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;box-shadow:0 2px 20px rgba(0,0,0,.3);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-mark{width:40px;height:40px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--navydark);font-size:16px;letter-spacing:-1px;}
+.nav-logo-text{line-height:1.1;}
+.nav-logo-text .name{color:var(--white);font-weight:800;font-size:16px;}
+.nav-logo-text .name span{color:var(--gold);}
+.nav-logo-text .tag{color:#8a9cc7;font-size:9px;letter-spacing:1.5px;}
+.nav-links{display:flex;gap:8px;align-items:center;}
+.nav-links a{color:#ccd;text-decoration:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:6px;transition:.2s;}
+.nav-links a:hover{color:var(--gold);background:rgba(201,168,76,.1);}
+.nav-cta{background:var(--gold)!important;color:#000!important;padding:8px 18px!important;border-radius:8px!important;}
+.nav-cta:hover{background:var(--goldlight)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+.hamburger span{width:24px;height:2px;background:var(--gold);border-radius:2px;transition:.3s;}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:var(--navy);padding:20px 5%;flex-direction:column;gap:4px;z-index:999;border-top:1px solid rgba(255,255,255,.1);}
+.mobile-menu a{color:#ccd;text-decoration:none;font-size:14px;font-weight:600;padding:12px 16px;border-radius:8px;transition:.2s;}
+.mobile-menu a:hover{color:var(--gold);background:rgba(201,168,76,.1);}
+.mobile-menu.open{display:flex;}
 
-/* Section card */
-.section{background:var(--navy);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:0;display:none}
-.section.active{display:block}
-.section-title{color:var(--gold);font-weight:800;font-size:16px;margin-bottom:18px;display:flex;align-items:center;gap:8px}
-.section-title .num{background:var(--gold);color:#000;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--navydark) 0%,var(--navy) 50%,#1a2d6b 100%);display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,.15) 0%,transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,.08) 0%,transparent 70%);pointer-events:none;}
+.hero-content{max-width:640px;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);border-radius:30px;padding:6px 16px;margin-bottom:24px;}
+.hero-badge span{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px;}
+.hero h1{font-size:clamp(32px,5vw,56px);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:20px;}
+.hero h1 span{color:var(--gold);}
+.hero p{font-size:17px;color:#aab8d8;line-height:1.8;margin-bottom:36px;max-width:520px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:var(--gold);color:#000;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:800;font-size:14px;transition:.2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{background:var(--goldlight);transform:translateY(-2px);}
+.btn-secondary{background:transparent;color:var(--gold);border:2px solid var(--gold);padding:13px 28px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;transition:.2s;}
+.btn-secondary:hover{background:rgba(201,168,76,.1);transform:translateY(-2px);}
+.hero-stats{display:flex;gap:40px;margin-top:50px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);}
+.stat-item{text-align:center;}
+.stat-num{font-size:28px;font-weight:900;color:var(--gold);}
+.stat-label{font-size:11px;color:#8a9cc7;margin-top:4px;letter-spacing:0.5px;}
 
-/* Grid */
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.full{grid-column:1/-1}
-@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}.full{grid-column:1}}
+/* SECTIONS */
+section{padding:80px 5%;}
+.section-header{text-align:center;margin-bottom:60px;}
+.section-tag{display:inline-block;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.3);border-radius:30px;padding:5px 16px;font-size:11px;font-weight:700;letter-spacing:1.5px;margin-bottom:14px;text-transform:uppercase;}
+.section-header h2{font-size:clamp(26px,4vw,40px);font-weight:900;color:var(--navy);margin-bottom:14px;}
+.section-header p{color:var(--muted);font-size:16px;max-width:560px;margin:0 auto;line-height:1.7;}
 
-/* Form elements */
-.fg{display:flex;flex-direction:column;margin-bottom:4px}
-.fg label{color:var(--muted);font-size:12px;margin-bottom:5px;font-weight:600}
-.fg label .req{color:var(--red);margin-left:2px}
-.fg input,.fg select,.fg textarea{background:var(--navy2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:14px;width:100%;outline:none;transition:border .2s}
-.fg input:focus,.fg select:focus{border-color:var(--gold)}
-.fg input.err,.fg select.err{border-color:var(--red)}
-.fg .errmsg{color:var(--red);font-size:11px;margin-top:3px;display:none}
-.fg .errmsg.show{display:block}
-select option{background:var(--navy2)}
+/* WHY US */
+.why{background:var(--light);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;}
+.why-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;text-align:center;transition:.3s;}
+.why-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(13,31,78,.1);border-color:var(--gold);}
+.why-icon{width:60px;height:60px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 16px;}
+.why-card h3{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.why-card p{font-size:13px;color:var(--muted);line-height:1.6;}
 
-/* Radio/checkbox groups */
-.rgroup{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.rlabel{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:13px;color:var(--muted);transition:all .2s;user-select:none}
-.rlabel:hover{border-color:var(--gold);color:var(--gold)}
-.rlabel input{display:none}
-.rlabel.selected{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.1)}
-.rlabel .dot{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.rlabel.selected .dot::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
+/* LOANS */
+.loans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.loan-card{background:var(--navy);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:.3s;}
+.loan-card::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:rgba(201,168,76,.08);border-radius:50%;}
+.loan-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(13,31,78,.3);}
+.loan-badge{display:inline-block;background:rgba(201,168,76,.2);color:var(--gold);border:1px solid rgba(201,168,76,.4);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;margin-bottom:16px;}
+.loan-card h3{color:var(--white);font-size:18px;font-weight:800;margin-bottom:8px;}
+.loan-card .range{color:#8a9cc7;font-size:13px;margin-bottom:20px;}
+.loan-detail{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.loan-detail:last-of-type{border-bottom:none;}
+.loan-detail .dl{color:#8a9cc7;font-size:12px;}
+.loan-detail .dv{color:var(--gold);font-size:12px;font-weight:700;}
+.loan-apply{display:block;text-align:center;background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.4);border-radius:8px;padding:10px;margin-top:20px;text-decoration:none;font-weight:700;font-size:13px;transition:.2s;}
+.loan-apply:hover{background:var(--gold);color:#000;}
 
-/* Checkbox */
-.cklabel{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;line-height:1.5;padding:12px;background:rgba(201,168,76,.07);border:1px solid var(--gold);border-radius:8px;margin-top:10px}
-.cklabel input{display:none}
-.ckbox{width:18px;height:18px;border:2px solid var(--gold);border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.2s}
-.cklabel.checked .ckbox{background:var(--gold)}
-.cklabel.checked .ckbox::after{content:'✓';color:#000;font-size:12px;font-weight:900}
+/* ESSENTIALS */
+.essentials{background:var(--light);}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:40px;}
+.cat-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px 16px;text-align:center;transition:.3s;cursor:pointer;}
+.cat-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 30px rgba(13,31,78,.08);}
+.cat-icon{font-size:32px;margin-bottom:10px;}
+.cat-card h3{font-size:13px;font-weight:700;color:var(--navy);}
+.cat-card p{font-size:11px;color:var(--muted);margin-top:4px;}
+.essentials-note{background:var(--navy);border-radius:16px;padding:28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.essentials-note .en-icon{font-size:40px;}
+.essentials-note h3{color:var(--white);font-weight:800;font-size:16px;margin-bottom:4px;}
+.essentials-note p{color:#8a9cc7;font-size:13px;line-height:1.6;}
+.essentials-note a{background:var(--gold);color:#000;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:800;font-size:13px;white-space:nowrap;}
 
-/* Declaration */
-.decl{background:rgba(201,168,76,.07);border-left:4px solid var(--gold);padding:14px;font-size:13px;border-radius:0 8px 8px 0;margin-top:14px;color:var(--muted);line-height:1.7}
-.decl strong{color:var(--gold)}
+/* SHOPPING */
+.shopping{background:#fff;}
+.shopping-hero{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:20px;padding:50px 40px;display:flex;align-items:center;gap:40px;margin-bottom:50px;flex-wrap:wrap;}
+.shopping-hero .sh-text h2{color:var(--white);font-size:clamp(22px,3vw,32px);font-weight:900;margin-bottom:12px;}
+.shopping-hero .sh-text h2 span{color:var(--gold);}
+.shopping-hero .sh-text p{color:#aab8d8;font-size:14px;line-height:1.7;max-width:480px;}
+.shopping-hero .sh-icon{font-size:80px;flex-shrink:0;}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:40px;}
+.how-card{text-align:center;padding:28px 20px;}
+.how-num{width:48px;height:48px;background:var(--gold);color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;margin:0 auto 16px;}
+.how-card h3{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.how-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+.shopping-cta{background:rgba(201,168,76,.08);border:2px solid rgba(201,168,76,.3);border-radius:16px;padding:30px;text-align:center;}
+.shopping-cta h3{color:var(--navy);font-size:18px;font-weight:800;margin-bottom:8px;}
+.shopping-cta p{color:var(--muted);font-size:14px;margin-bottom:20px;}
+.shopping-cta .wa-btn{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#fff;padding:13px 28px;border-radius:10px;text-decoration:none;font-weight:800;font-size:14px;transition:.2s;}
+.shopping-cta .wa-btn:hover{background:#1da851;transform:translateY(-2px);}
 
-/* Buttons */
-.btnrow{display:flex;gap:12px;margin-top:24px}
-.btn{padding:13px 28px;border-radius:9px;border:none;cursor:pointer;font-weight:700;font-size:14px;flex:1;transition:.2s}
-.btn-gold{background:var(--gold);color:#000}
-.btn-gold:hover{background:#e2c07a}
-.btn-ghost{background:var(--navy2);color:var(--text);border:1px solid var(--border)}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+/* APPLY */
+.apply{background:linear-gradient(135deg,var(--navydark),var(--navy));}
+.apply-content{max-width:700px;margin:0 auto;text-align:center;}
+.apply h2{color:var(--white);font-size:clamp(26px,4vw,40px);font-weight:900;margin-bottom:16px;}
+.apply h2 span{color:var(--gold);}
+.apply p{color:#aab8d8;font-size:16px;line-height:1.7;margin-bottom:40px;}
+.apply-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;margin-bottom:40px;}
+.apply-step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:20px 16px;text-align:center;}
+.apply-step .as-num{font-size:24px;font-weight:900;color:var(--gold);margin-bottom:8px;}
+.apply-step p{color:#8a9cc7;font-size:12px;line-height:1.6;}
+.apply-btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#000;padding:16px 36px;border-radius:12px;text-decoration:none;font-weight:900;font-size:16px;transition:.2s;}
+.apply-btn:hover{background:var(--goldlight);transform:translateY(-2px);}
 
-/* Error summary */
-.errsummary{background:rgba(224,85,85,.1);border:1px solid rgba(224,85,85,.4);border-radius:8px;padding:14px;margin-bottom:18px;display:none}
-.errsummary.show{display:block}
-.errsummary .etitle{color:var(--red);font-weight:700;font-size:13px;margin-bottom:6px}
-.errsummary ul{padding-left:18px;color:var(--red);font-size:12px}
+/* CONTACT */
+.contact{background:var(--light);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.contact-info h2{font-size:28px;font-weight:900;color:var(--navy);margin-bottom:16px;}
+.contact-info p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:28px;}
+.contact-item{display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.ci-icon{width:44px;height:44px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.ci-text .label{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0.5px;text-transform:uppercase;}
+.ci-text .value{font-size:14px;color:var(--navy);font-weight:700;margin-top:2px;}
+.contact-form{background:#fff;border:1px solid var(--border);border-radius:16px;padding:32px;}
+.contact-form h3{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:20px;}
+.cf-group{margin-bottom:16px;}
+.cf-group label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;}
+.cf-group input,.cf-group textarea,.cf-group select{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;color:var(--text);background:#fff;transition:.2s;font-family:inherit;}
+.cf-group input:focus,.cf-group textarea:focus,.cf-group select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.1);}
+.cf-group textarea{height:100px;resize:vertical;}
+.cf-btn{width:100%;background:var(--navy);color:#fff;border:none;padding:13px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;}
+.cf-btn:hover{background:var(--gold);color:#000;}
 
-/* Success */
-.success{text-align:center;padding:50px 20px;display:none}
-.success.show{display:block}
-.success .icon{font-size:60px;margin-bottom:20px}
-.success h2{color:var(--gold);font-size:24px;margin-bottom:10px}
-.success p{color:var(--muted);font-size:15px;max-width:400px;margin:0 auto 24px}
-.success .ref{background:var(--navy);border:1px solid var(--gold);border-radius:10px;padding:16px;display:inline-block;margin-bottom:24px}
-.success .ref p{color:var(--muted);font-size:12px;margin-bottom:4px}
-.success .ref h3{color:var(--gold);font-size:20px;font-weight:900}
+/* FOOTER */
+footer{background:var(--navydark);padding:50px 5% 24px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-brand .fb-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.footer-brand .fb-mark{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--navydark);font-size:14px;}
+.footer-brand .fb-name{color:var(--white);font-weight:800;font-size:15px;}
+.footer-brand .fb-name span{color:var(--gold);}
+.footer-brand p{color:#8a9cc7;font-size:13px;line-height:1.7;max-width:280px;}
+.footer-col h4{color:var(--white);font-size:13px;font-weight:800;margin-bottom:16px;letter-spacing:0.5px;}
+.footer-col a{display:block;color:#8a9cc7;text-decoration:none;font-size:13px;margin-bottom:10px;transition:.2s;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;}
+.footer-bottom p{color:#8a9cc7;font-size:12px;}
+.footer-bottom span{color:var(--gold);}
+
+/* VALUES BAND */
+.values{background:var(--navy);padding:30px 5%;}
+.values-inner{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+.value-item{display:flex;align-items:center;gap:10px;}
+.value-item .vi{font-size:20px;}
+.value-item span{color:var(--white);font-size:13px;font-weight:700;letter-spacing:0.5px;}
+
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero-stats{gap:24px;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .shopping-hero{flex-direction:column;text-align:center;padding:36px 24px;}
+  .shopping-hero .sh-icon{font-size:60px;}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="header">
-    <div class="logo">KΩ</div>
-    <h1>KengaOmega <span>Ventures</span></h1>
-    <p>LOAN ACCOUNT OPENING & APPLICATION FORM</p>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-mark">KΩ</div>
+    <div class="nav-logo-text">
+      <div class="name">KengaOmega <span>Ventures</span></div>
+      <div class="tag">SMART LOANS · BETTER TOMORROW</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#loans">Loans</a>
+    <a href="#essentials">Essentials</a>
+    <a href="#shopping">Shopping</a>
+    <a href="#apply">Apply</a>
+    <a href="#contact">Contact</a>
+    <a href="https://fewebiyi-beep.github.io/kengaomega-apply" target="_blank" class="nav-cta">Apply Now →</a>
   </div>
-
-  <div id="progressBars" class="progress"></div>
-  <div id="stepLabel" class="step-label"></div>
-  <div id="errSummary" class="errsummary"><div class="etitle">⚠ Please fix the following:</div><ul id="errList"></ul></div>
-
-  <!-- STEP 1: Personal Info -->
-  <div class="section active" id="s1">
-    <div class="section-title"><span class="num">1</span>Personal Information</div>
-    <div class="g3">
-      <div class="fg"><label>Title<span class="req">*</span></label>
-        <select id="title"><option value="">Select...</option><option>Mr</option><option>Mrs</option><option>Miss</option><option>Dr</option><option>Prof</option><option>Chief</option><option>Alhaji</option><option>Alhaja</option></select>
-        <span class="errmsg">Required</span></div>
-      <div class="fg"><label>Surname<span class="req">*</span></label><input id="surname" placeholder="Doe"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>First Name<span class="req">*</span></label><input id="firstName" placeholder="John"><span class="errmsg">Required</span></div>
-    </div>
-    <div class="g2">
-      <div class="fg"><label>Other Name</label><input id="otherName" placeholder="Optional"></div>
-      <div class="fg"><label>Sex<span class="req">*</span></label>
-        <select id="sex"><option value="">Select...</option><option>Male</option><option>Female</option></select>
-        <span class="errmsg">Required</span></div>
-      <div class="fg"><label>Date of Birth<span class="req">*</span></label><input type="date" id="dob"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Mother's Maiden Name<span class="req">*</span></label><input id="motherMaiden"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Nationality</label><input id="nationality" value="Nigerian"></div>
-      <div class="fg"><label>State<span class="req">*</span></label><input id="state"><span class="errmsg">Required</span></div>
-    </div>
-    <div class="g2" style="margin-top:4px">
-      <div class="fg"><label>LGA<span class="req">*</span></label><input id="lga"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Phone Number<span class="req">*</span></label><input id="phone" placeholder="08012345678"><span class="errmsg">Enter valid 10–14 digit number</span></div>
-    </div>
-    <div class="fg full" style="margin-top:4px"><label>Residential Address<span class="req">*</span></label><input id="resAddress"><span class="errmsg">Required</span></div>
-    <div class="fg full"><label>Mailing Address</label><input id="mailAddress" placeholder="Same as above or different"></div>
-    <div class="fg full"><label>Email Address<span class="req">*</span></label><input type="email" id="email" placeholder="john@example.com"><span class="errmsg">Enter valid email</span></div>
-    <div class="btnrow"><button class="btn btn-gold" onclick="next(1)">Continue →</button></div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
   </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#loans" onclick="toggleMenu()">Loans</a>
+  <a href="#essentials" onclick="toggleMenu()">Daily Essentials</a>
+  <a href="#shopping" onclick="toggleMenu()">Personal Shopping</a>
+  <a href="#apply" onclick="toggleMenu()">Apply Now</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
 
-  <!-- STEP 2: Identity -->
-  <div class="section" id="s2">
-    <div class="section-title"><span class="num">2</span>Identity Verification</div>
-    <div class="fg"><label>Identity Type<span class="req">*</span></label>
-      <div class="rgroup" id="idTypeGroup">
-        <label class="rlabel" onclick="pickRadio(this,'idTypeGroup','National ID')"><span class="dot"></span>National ID</label>
-        <label class="rlabel" onclick="pickRadio(this,'idTypeGroup','Int\'l Passport')"><span class="dot"></span>Int'l Passport</label>
-        <label class="rlabel" onclick="pickRadio(this,'idTypeGroup','Driver\'s Licence')"><span class="dot"></span>Driver's Licence</label>
-        <label class="rlabel" onclick="pickRadio(this,'idTypeGroup','Voter\'s Card')"><span class="dot"></span>Voter's Card</label>
-      </div>
-      <span class="errmsg" id="idTypeErr">Please select an identity type</span>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge"><span>🏆 TRUSTED BY FAMILIES & BUSINESSES</span></div>
+    <h1>Empowering Lives.<br><span>Meeting Needs.</span><br>Building Tomorrow.</h1>
+    <p>KengaOmega Ventures is your trusted partner for smart, accessible loans and quality daily essentials — delivered with integrity, warmth, and care. Based in Ajah, Lagos.</p>
+    <div class="hero-btns">
+      <a href="https://fewebiyi-beep.github.io/kengaomega-apply" target="_blank" class="btn-primary">📋 Apply for a Loan →</a>
+      <a href="#essentials" class="btn-secondary">🛒 Shop Essentials</a>
     </div>
-    <div class="g3">
-      <div class="fg"><label>ID Number<span class="req">*</span></label><input id="idNum"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Date Issued</label><input type="date" id="idIssued"></div>
-      <div class="fg"><label>Expiry Date</label><input type="date" id="idExpiry"></div>
-    </div>
-    <div class="g2">
-      <div class="fg">
-        <label>BVN (11 digits) <span style="color:var(--orange);font-size:11px">optional — required before disbursement</span></label>
-        <input id="bvn" maxlength="11" placeholder="Leave blank if unknown">
-        <span class="errmsg">BVN must be 11 digits</span>
-        <span style="color:var(--orange);font-size:11px;margin-top:4px;display:block" id="bvnWarn"></span>
-      </div>
-      <div class="fg">
-        <label>NIN (11 digits) <span style="color:var(--orange);font-size:11px">optional — required before disbursement</span></label>
-        <input id="nin" maxlength="11" placeholder="Leave blank if unknown">
-        <span class="errmsg">NIN must be 11 digits</span>
-        <span style="color:var(--orange);font-size:11px;margin-top:4px;display:block" id="ninWarn"></span>
-      </div>
-    </div>
-    <div style="background:var(--navy2);border:1px solid var(--border);border-radius:8px;padding:14px;margin-top:8px">
-      <div style="color:var(--gold);font-weight:700;font-size:13px;margin-bottom:10px">❓ How to check your BVN & NIN</div>
-      <div style="color:var(--muted);font-size:12px;line-height:2">
-        📱 <strong style="color:var(--text)">BVN:</strong> Dial *565*0# on your registered bank line<br>
-        🏦 <strong style="color:var(--text)">BVN:</strong> Check your bank's mobile app → Profile → BVN<br>
-        📱 <strong style="color:var(--text)">NIN:</strong> Dial *346# on MTN, Airtel, Glo or 9mobile<br>
-        📲 <strong style="color:var(--text)">NIN:</strong> Download the NIMC Mobile App
-      </div>
-    </div>
-    <div class="btnrow">
-      <button class="btn btn-ghost" onclick="prev(2)">← Back</button>
-      <button class="btn btn-gold" onclick="next(2)">Continue →</button>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">Loan Products</div></div>
+      <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">Products Available</div></div>
+      <div class="stat-item"><div class="stat-num">24h</div><div class="stat-label">Response Time</div></div>
+      <div class="stat-item"><div class="stat-num">₦0</div><div class="stat-label">Hidden Charges</div></div>
     </div>
   </div>
+</section>
 
-  <!-- STEP 3: Employment -->
-  <div class="section" id="s3">
-    <div class="section-title"><span class="num">3</span>Employment & Income</div>
-    <div class="fg"><label>Employment Status<span class="req">*</span></label>
-      <div class="rgroup" id="empGroup">
-        <label class="rlabel" onclick="pickRadio(this,'empGroup','Salary Employed')"><span class="dot"></span>Salary Employed</label>
-        <label class="rlabel" onclick="pickRadio(this,'empGroup','Self Employed')"><span class="dot"></span>Self Employed</label>
-        <label class="rlabel" onclick="pickRadio(this,'empGroup','Retired')"><span class="dot"></span>Retired</label>
-        <label class="rlabel" onclick="pickRadio(this,'empGroup','Unemployed')"><span class="dot"></span>Unemployed</label>
-        <label class="rlabel" onclick="pickRadio(this,'empGroup','Student')"><span class="dot"></span>Student</label>
-      </div>
-      <span class="errmsg" id="empErr">Please select employment status</span>
-    </div>
-    <div class="g2">
-      <div class="fg"><label>Occupation<span class="req">*</span></label><input id="occupation"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Source of Income<span class="req">*</span></label><input id="sourceIncome" placeholder="Salary, Business, Investment"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Employer / Company Name<span class="req">*</span></label><input id="employerName"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Employer Phone</label><input id="employerPhone"></div>
-    </div>
-    <div class="fg"><label>Employer Address<span class="req">*</span></label><input id="employerAddress"><span class="errmsg">Required</span></div>
-    <div class="btnrow">
-      <button class="btn btn-ghost" onclick="prev(3)">← Back</button>
-      <button class="btn btn-gold" onclick="next(3)">Continue →</button>
-    </div>
-  </div>
-
-  <!-- STEP 4: Bank -->
-  <div class="section" id="s4">
-    <div class="section-title"><span class="num">4</span>Bank Details</div>
-    <div class="g2">
-      <div class="fg"><label>Account Name<span class="req">*</span></label><input id="accName" placeholder="Must match identity name"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Bank Name<span class="req">*</span></label><input id="bankName"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Account Number (10 digits)<span class="req">*</span></label><input id="accNum" maxlength="10" placeholder="10 digits"><span class="errmsg">Must be 10 digits</span></div>
-      <div class="fg"><label>Account Opening Date</label><input type="month" id="accOpenDate"></div>
-    </div>
-    <div class="btnrow">
-      <button class="btn btn-ghost" onclick="prev(4)">← Back</button>
-      <button class="btn btn-gold" onclick="next(4)">Continue →</button>
-    </div>
-  </div>
-
-  <!-- STEP 5: Loan -->
-  <div class="section" id="s5">
-    <div class="section-title"><span class="num">5</span>Loan Details</div>
-    <div class="g2">
-      <div class="fg"><label>Loan Amount (₦)<span class="req">*</span></label>
-        <input type="number" id="loanAmt" placeholder="e.g. 50000" oninput="updateWords()">
-        <span class="errmsg">Enter valid amount</span></div>
-      <div class="fg"><label>Amount in Words</label><input id="loanWords" placeholder="Auto-filled" readonly style="background:rgba(255,255,255,.05)"></div>
-    </div>
-    <div class="fg"><label>Preferred Tenure<span class="req">*</span></label>
-      <div class="rgroup" id="tenureGroup">
-        <label class="rlabel" onclick="pickRadio(this,'tenureGroup','30 days')"><span class="dot"></span>30 Days</label>
-        <label class="rlabel" onclick="pickRadio(this,'tenureGroup','90 days')"><span class="dot"></span>90 Days</label>
-        <label class="rlabel" onclick="pickRadio(this,'tenureGroup','120 days')"><span class="dot"></span>120 Days</label>
-        <label class="rlabel" onclick="pickRadio(this,'tenureGroup','180 days')"><span class="dot"></span>180 Days</label>
-        <label class="rlabel" onclick="pickRadio(this,'tenureGroup','270 days')"><span class="dot"></span>270 Days</label>
-        <label class="rlabel" onclick="pickRadio(this,'tenureGroup','365 days')"><span class="dot"></span>365 Days</label>
-      </div>
-      <span class="errmsg" id="tenureErr">Please select a tenure</span>
-    </div>
-    <div class="fg"><label>Purpose of Loan<span class="req">*</span></label><input id="loanPurpose" placeholder="e.g. School fees, Business capital"><span class="errmsg">Required</span></div>
-    <div class="btnrow">
-      <button class="btn btn-ghost" onclick="prev(5)">← Back</button>
-      <button class="btn btn-gold" onclick="next(5)">Continue →</button>
-    </div>
-  </div>
-
-  <!-- STEP 6: Next of Kin -->
-  <div class="section" id="s6">
-    <div class="section-title"><span class="num">6</span>Next of Kin</div>
-    <div class="g3">
-      <div class="fg"><label>Full Name<span class="req">*</span></label><input id="nokName"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Sex<span class="req">*</span></label>
-        <select id="nokSex"><option value="">Select...</option><option>Male</option><option>Female</option></select>
-        <span class="errmsg">Required</span></div>
-      <div class="fg"><label>Relationship<span class="req">*</span></label><input id="nokRel" placeholder="Spouse, Parent, Sibling"><span class="errmsg">Required</span></div>
-    </div>
-    <div class="g2">
-      <div class="fg"><label>Phone Number<span class="req">*</span></label><input id="nokPhone"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Email Address</label><input type="email" id="nokEmail"></div>
-      <div class="fg full"><label>Residential Address<span class="req">*</span></label><input id="nokAddress"><span class="errmsg">Required</span></div>
-    </div>
-    <div class="btnrow">
-      <button class="btn btn-ghost" onclick="prev(6)">← Back</button>
-      <button class="btn btn-gold" onclick="next(6)">Continue →</button>
-    </div>
-  </div>
-
-  <!-- STEP 7: Guarantor -->
-  <div class="section" id="s7">
-    <div class="section-title"><span class="num">7</span>Guarantor Information</div>
-    <div class="g2">
-      <div class="fg"><label>Guarantor Full Name<span class="req">*</span></label><input id="gName"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Mobile Phone<span class="req">*</span></label><input id="gPhone"><span class="errmsg">Required</span></div>
-      <div class="fg full"><label>Residential Address<span class="req">*</span></label><input id="gAddress"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Personal Email<span class="req">*</span></label><input type="email" id="gEmail"><span class="errmsg">Enter valid email</span></div>
-      <div class="fg"><label>Years Knowing Applicant<span class="req">*</span></label><input type="number" id="gYears" min="0"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Employer / Company<span class="req">*</span></label><input id="gCompany"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Job Role<span class="req">*</span></label><input id="gRole"><span class="errmsg">Required</span></div>
-      <div class="fg"><label>Office Phone</label><input id="gWorkPhone"></div>
-      <div class="fg"><label>Office Email</label><input type="email" id="gOfficeEmail"></div>
-      <div class="fg full"><label>Office Address<span class="req">*</span></label><input id="gOfficeAddress"><span class="errmsg">Required</span></div>
-    </div>
-    <div class="decl">
-      <strong>Guarantor Legal Binding Clause:</strong><br>
-      I hereby personally guarantee to make full payment of any obligation of the applicant and I hereby agree to bind myself to pay on demand any sum which may become due when the applicant fails to pay same. It is understood that this guaranty shall be a continuing and irrevocable guaranty and indemnity for such indebtedness of the applicant. I do hereby waive notice of default, nonpayment and notice thereof, and consent to any modification of the loan agreement hereby guaranteed.
-    </div>
-    <label class="cklabel" id="agreeLabel" onclick="toggleCk()">
-      <span class="ckbox" id="ckbox"></span>
-      <span>I legally confirm, accept, and digitally sign the indemnity statement above as the guarantor for this loan application.</span>
-    </label>
-    <span class="errmsg" id="agreeErr" style="margin-top:6px">You must accept the guarantor agreement</span>
-    <div class="btnrow">
-      <button class="btn btn-ghost" onclick="prev(7)">← Back</button>
-      <button class="btn btn-gold" onclick="next(7)">Review & Submit →</button>
-    </div>
-  </div>
-
-  <!-- STEP 8: Review -->
-  <div class="section" id="s8">
-    <div class="section-title"><span class="num">8</span>Review Your Application</div>
-    <div id="reviewContent"></div>
-    <div class="btnrow">
-      <button class="btn btn-ghost" onclick="prev(8)">← Edit</button>
-      <button class="btn btn-gold" id="submitBtn" onclick="submitForm()">✓ Submit Application</button>
-    </div>
-  </div>
-
-  <!-- SUCCESS -->
-  <div class="success" id="successScreen">
-    <div class="icon">🎉</div>
-    <h2>Application Submitted!</h2>
-    <p>Thank you for applying with KengaOmega Ventures. Your application has been received and is under review.</p>
-    <div class="ref">
-      <p>Your Reference Number</p>
-      <h3 id="refNum"></h3>
-    </div>
-    <p style="font-size:13px;color:var(--muted)">We will contact you on the phone number and email provided within 24–48 hours.</p>
+<!-- VALUES BAND -->
+<div class="values">
+  <div class="values-inner">
+    <div class="value-item"><div class="vi">🛡</div><span>TRUST</span></div>
+    <div class="value-item"><div class="vi">🎯</div><span>INTEGRITY</span></div>
+    <div class="value-item"><div class="vi">👥</div><span>CUSTOMER FOCUS</span></div>
+    <div class="value-item"><div class="vi">📈</div><span>GROWTH</span></div>
+    <div class="value-item"><div class="vi">❤️</div><span>COMMUNITY</span></div>
   </div>
 </div>
 
+<!-- WHY US -->
+<section class="why">
+  <div class="section-header">
+    <div class="section-tag">Why Choose Us</div>
+    <h2>Your Success Is Our Mission</h2>
+    <p>We are not just a lender — we are a partner. Built on trust, driven by community, and committed to your growth.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">⚡</div><h3>Fast Approval</h3><p>Simple application process with quick decisions. No unnecessary delays or complicated paperwork.</p></div>
+    <div class="why-card"><div class="why-icon">🔒</div><h3>Safe & Secure</h3><p>Your information is handled with complete confidentiality and professionalism at all times.</p></div>
+    <div class="why-card"><div class="why-icon">💛</div><h3>Personal Touch</h3><p>We treat every customer like family. Real people, real conversations, real solutions.</p></div>
+    <div class="why-card"><div class="why-icon">📊</div><h3>Fair Rates</h3><p>Transparent interest rates with no hidden charges. What you see is exactly what you pay.</p></div>
+    <div class="why-card"><div class="why-icon">🛒</div><h3>One Stop</h3><p>Loans AND daily essentials AND personal shopping — everything you need in one place.</p></div>
+    <div class="why-card"><div class="why-icon">📞</div><h3>Always Available</h3><p>Reach us anytime on WhatsApp or phone. We are always here when you need us.</p></div>
+  </div>
+</section>
+
+<!-- LOANS -->
+<section id="loans">
+  <div class="section-header">
+    <div class="section-tag">Financial Solutions</div>
+    <h2>Loan Products</h2>
+    <p>Accessible loans designed to help you achieve more — from school fees to business growth and emergency needs.</p>
+  </div>
+  <div class="loans-grid">
+    <div class="loan-card">
+      <div class="loan-badge">⚡ FAST APPROVAL</div>
+      <h3>Salary Advance</h3>
+      <p class="range">₦20,000 – ₦500,000</p>
+      <div class="loan-detail"><span class="dl">Tenure</span><span class="dv">1 – 3 months</span></div>
+      <div class="loan-detail"><span class="dl">Interest Rate</span><span class="dv">7% / month (reducing)</span></div>
+      <div class="loan-detail"><span class="dl">Risk Level</span><span class="dv">Low</span></div>
+      <div class="loan-detail"><span class="dl">Best For</span><span class="dv">Salary earners</span></div>
+      <a href="https://fewebiyi-beep.github.io/kengaomega-apply" target="_blank" class="loan-apply">Apply Now →</a>
+    </div>
+    <div class="loan-card">
+      <div class="loan-badge">🎓 SCHOOL FEES</div>
+      <h3>School Fees Loan</h3>
+      <p class="range">₦50,000 – ₦2,000,000</p>
+      <div class="loan-detail"><span class="dl">Tenure</span><span class="dv">3 – 12 months</span></div>
+      <div class="loan-detail"><span class="dl">Interest Rate</span><span class="dv">7% / month (reducing)</span></div>
+      <div class="loan-detail"><span class="dl">Risk Level</span><span class="dv">Medium</span></div>
+      <div class="loan-detail"><span class="dl">Best For</span><span class="dv">Parents & guardians</span></div>
+      <a href="https://fewebiyi-beep.github.io/kengaomega-apply" target="_blank" class="loan-apply">Apply Now →</a>
+    </div>
+    <div class="loan-card">
+      <div class="loan-badge">💼 BUSINESS</div>
+      <h3>SME Working Capital</h3>
+      <p class="range">₦100,000 – ₦2,000,000</p>
+      <div class="loan-detail"><span class="dl">Tenure</span><span class="dv">3 – 6 months</span></div>
+      <div class="loan-detail"><span class="dl">Interest Rate</span><span class="dv">7% / month (reducing)</span></div>
+      <div class="loan-detail"><span class="dl">Risk Level</span><span class="dv">Medium-High</span></div>
+      <div class="loan-detail"><span class="dl">Best For</span><span class="dv">Small businesses</span></div>
+      <a href="https://fewebiyi-beep.github.io/kengaomega-apply" target="_blank" class="loan-apply">Apply Now →</a>
+    </div>
+    <div class="loan-card">
+      <div class="loan-badge">🚨 URGENT</div>
+      <h3>Emergency Loan</h3>
+      <p class="range">₦20,000 – ₦200,000</p>
+      <div class="loan-detail"><span class="dl">Tenure</span><span class="dv">1 – 2 months</span></div>
+      <div class="loan-detail"><span class="dl">Interest Rate</span><span class="dv">7% / month (reducing)</span></div>
+      <div class="loan-detail"><span class="dl">Risk Level</span><span class="dv">High</span></div>
+      <div class="loan-detail"><span class="dl">Best For</span><span class="dv">Urgent needs</span></div>
+      <a href="https://fewebiyi-beep.github.io/kengaomega-apply" target="_blank" class="loan-apply">Apply Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ESSENTIALS -->
+<section class="essentials" id="essentials">
+  <div class="section-header">
+    <div class="section-tag">Daily Essentials</div>
+    <h2>Quality Products You Can Trust</h2>
+    <p>We stock over 60 everyday essentials — from milk and beverages to baby products and school supplies — at fair prices, delivered to your door.</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card"><div class="cat-icon">🥛</div><h3>Milk & Beverages</h3><p>Peak, Milo, Bournvita & more</p></div>
+    <div class="cat-card"><div class="cat-icon">🥣</div><h3>Breakfast Items</h3><p>Golden Morn, Cornflakes & more</p></div>
+    <div class="cat-card"><div class="cat-icon">🐟</div><h3>Proteins & Canned</h3><p>Sardines, Corned Beef & more</p></div>
+    <div class="cat-card"><div class="cat-icon">🧂</div><h3>Seasonings</h3><p>Knorr, Maggi & more</p></div>
+    <div class="cat-card"><div class="cat-icon">🏠</div><h3>Household</h3><p>Insecticide, Freshener & more</p></div>
+    <div class="cat-card"><div class="cat-icon">🧻</div><h3>Tissue Products</h3><p>Toilet rolls, Facial tissue & more</p></div>
+    <div class="cat-card"><div class="cat-icon">📚</div><h3>School & Office</h3><p>A4 paper, pens, books & more</p></div>
+    <div class="cat-card"><div class="cat-icon">👶</div><h3>Baby Products</h3><p>Pampers, Huggies, wipes & more</p></div>
+  </div>
+  <div class="essentials-note">
+    <div class="en-icon">🛍️</div>
+    <div style="flex:1">
+      <h3>Ready to Order?</h3>
+      <p>WhatsApp us your shopping list and we will sort the rest. Bulk purchases attract discounts. Delivery charges apply based on location. Special orders can be arranged on request.</p>
+    </div>
+    <a href="https://wa.me/2348099906616?text=Hello%20KengaOmega%20Ventures%2C%20I%20would%20like%20to%20order%20some%20products." target="_blank">WhatsApp Us 💬</a>
+  </div>
+</section>
+
+<!-- PERSONAL SHOPPING -->
+<section class="shopping" id="shopping">
+  <div class="section-header">
+    <div class="section-tag">Personal Shopping</div>
+    <h2>We Shop. You Relax.</h2>
+    <p>Too busy to shop? Send us your list and we handle everything — from sourcing to delivery right to your door.</p>
+  </div>
+  <div class="shopping-hero">
+    <div class="sh-icon">🛒</div>
+    <div class="sh-text">
+      <h2>Your Personal <span>Shopping Concierge</span></h2>
+      <p>Whether it is your weekly groceries, baby essentials, school supplies, or household items — just send us your list on WhatsApp and we will source, pack, and deliver everything to you. No stress. No queues. No hassle.</p>
+    </div>
+  </div>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-num">1</div><h3>Send Your List</h3><p>WhatsApp us your full shopping list — any items, any brands, any quantities.</p></div>
+    <div class="how-card"><div class="how-num">2</div><h3>We Confirm & Price</h3><p>We confirm availability, share the total cost, and agree on delivery details.</p></div>
+    <div class="how-card"><div class="how-num">3</div><h3>We Source & Pack</h3><p>Our team sources the best quality items at the best available prices.</p></div>
+    <div class="how-card"><div class="how-num">4</div><h3>Delivered to You</h3><p>We deliver to your location in Ajah Lagos and surrounding areas.</p></div>
+  </div>
+  <div class="shopping-cta">
+    <h3>Ready to Get Started?</h3>
+    <p>Send us your shopping list on WhatsApp and we will take care of the rest. It is that simple.</p>
+    <a href="https://wa.me/2348099906616?text=Hello%20KengaOmega%20Ventures%2C%20I%20would%20like%20to%20use%20your%20personal%20shopping%20service.%20Here%20is%20my%20list%3A" target="_blank" class="wa-btn">💬 Start Shopping on WhatsApp</a>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="apply" id="apply">
+  <div class="apply-content">
+    <div class="section-tag" style="color:var(--gold);border-color:rgba(201,168,76,.4);background:rgba(201,168,76,.1)">Apply Today</div>
+    <h2>Ready to Take the<br><span>Next Step?</span></h2>
+    <p>Our online application takes less than 10 minutes. Have your ID, BVN, bank details, and guarantor information ready.</p>
+    <div class="apply-steps">
+      <div class="apply-step"><div class="as-num">1</div><p>Fill our online application form with your details</p></div>
+      <div class="apply-step"><div class="as-num">2</div><p>We review and reach out within 24–48 hours</p></div>
+      <div class="apply-step"><div class="as-num">3</div><p>Approval confirmed and loan disbursed</p></div>
+      <div class="apply-step"><div class="as-num">4</div><p>Repay on schedule and build your credit history</p></div>
+    </div>
+    <a href="https://fewebiyi-beep.github.io/kengaomega-apply" target="_blank" class="apply-btn">📋 Apply Now — It's Free</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <div class="section-tag">Get In Touch</div>
+    <h2>We Are Always Here For You</h2>
+    <p>Have a question? Want to discuss your loan options? Reach out — we respond promptly and warmly.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Contact KengaOmega Ventures</h2>
+      <p>Whether you need a loan, want to order essentials, or just want to find out more about what we do — we are always happy to hear from you.</p>
+      <div class="contact-item"><div class="ci-icon">📞</div><div class="ci-text"><div class="label">Phone / WhatsApp</div><div class="value">08099906616</div></div></div>
+      <div class="contact-item"><div class="ci-icon">📧</div><div class="ci-text"><div class="label">Email</div><div class="value">kengaventures@gmail.com</div></div></div>
+      <div class="contact-item"><div class="ci-icon">📍</div><div class="ci-text"><div class="label">Location</div><div class="value">Ajah, Lagos</div></div></div>
+      <div class="contact-item"><div class="ci-icon">🕐</div><div class="ci-text"><div class="label">Response Time</div><div class="value">Within 24–48 hours</div></div></div>
+      <a href="https://wa.me/2348099906616" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:800;font-size:14px;margin-top:10px;">💬 Chat on WhatsApp</a>
+    </div>
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+      <div class="cf-group"><label>Your Name</label><input type="text" placeholder="Full name" id="cf-name"></div>
+      <div class="cf-group"><label>Phone Number</label><input type="tel" placeholder="08012345678" id="cf-phone"></div>
+      <div class="cf-group"><label>Email Address</label><input type="email" placeholder="your@email.com" id="cf-email"></div>
+      <div class="cf-group"><label>I am interested in</label>
+        <select id="cf-interest">
+          <option value="">Select...</option>
+          <option>Salary Advance</option>
+          <option>School Fees Loan</option>
+          <option>SME Working Capital Loan</option>
+          <option>Emergency Loan</option>
+          <option>Daily Essentials</option>
+          <option>Personal Shopping</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="cf-group"><label>Message</label><textarea placeholder="Tell us how we can help you..." id="cf-msg"></textarea></div>
+      <button class="cf-btn" onclick="sendMsg()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="fb-logo"><div class="fb-mark">KΩ</div><div class="fb-name">KengaOmega <span>Ventures</span></div></div>
+      <p>Empowering lives, meeting needs, and building tomorrow — one loan and one delivery at a time. Your success is our mission.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#loans">Salary Advance</a>
+      <a href="#loans">School Fees Loan</a>
+      <a href="#loans">SME Working Capital</a>
+      <a href="#loans">Emergency Loan</a>
+      <a href="#essentials">Daily Essentials</a>
+      <a href="#shopping">Personal Shopping</a>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="https://fewebiyi-beep.github.io/kengaomega-apply" target="_blank">Apply for a Loan</a>
+      <a href="#contact">Contact Us</a>
+      <a href="https://wa.me/2348099906616" target="_blank">WhatsApp Us</a>
+      <a href="mailto:kengaventures@gmail.com">Email Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span>KengaOmega Ventures</span>. All rights reserved. Ajah, Lagos.</p>
+    <p style="color:#8a9cc7;font-size:12px;">Smart Loans · Better Tomorrow</p>
+  </div>
+</footer>
+
 <script>
-const STEPS = 8;
-const radioValues = {};
-let agreed = false;
-
-// Init progress
-function initProgress(){
-  const pb = document.getElementById('progressBars');
-  pb.innerHTML = '';
-  for(let i=1;i<=STEPS;i++){
-    const d = document.createElement('div');
-    d.className = 'pbar';
-    d.id = 'pb'+i;
-    pb.appendChild(d);
-  }
-}
-initProgress();
-
-function updateProgress(step){
-  for(let i=1;i<=STEPS;i++){
-    document.getElementById('pb'+i).classList.toggle('done', i < step);
-  }
-  const labels = ['Personal Info','Identity','Employment','Bank Details','Loan Details','Next of Kin','Guarantor','Review'];
-  document.getElementById('stepLabel').innerHTML = `Step <span>${step} of ${STEPS}</span>: ${labels[step-1]}`;
-}
-updateProgress(1);
-
-function showStep(n){
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  const el = document.getElementById('s'+n);
-  if(el){ el.classList.add('active'); window.scrollTo(0,0); }
-  updateProgress(n);
-  document.getElementById('errSummary').classList.remove('show');
-  if(n===8) buildReview();
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
 }
 
-function pickRadio(el, groupId, val){
-  document.querySelectorAll('#'+groupId+' .rlabel').forEach(l=>l.classList.remove('selected'));
-  el.classList.add('selected');
-  radioValues[groupId] = val;
-  document.getElementById(groupId+'Err') && (document.getElementById(groupId+'Err').classList.remove('show'));
-}
-
-function toggleCk(){
-  agreed = !agreed;
-  document.getElementById('agreeLabel').classList.toggle('checked', agreed);
-  document.getElementById('agreeErr').classList.remove('show');
-}
-
-function val(id){ return (document.getElementById(id)||{}).value?.trim()||''; }
-function setErr(id, show){
-  const inp = document.getElementById(id);
-  if(!inp) return;
-  inp.classList.toggle('err', show);
-  const msg = inp.parentElement.querySelector('.errmsg');
-  if(msg) msg.classList.toggle('show', show);
-}
-
-function showSummary(errs){
-  const s = document.getElementById('errSummary');
-  const ul = document.getElementById('errList');
-  ul.innerHTML = errs.map(e=>`<li>${e}</li>`).join('');
-  s.classList.add('show');
-  s.scrollIntoView({behavior:'smooth'});
-}
-
-// Step validations
-function validateStep(n){
-  const errs = [];
-  if(n===1){
-    if(!val('title')){ setErr('title',true); errs.push('Title is required'); } else setErr('title',false);
-    if(!val('surname')){ setErr('surname',true); errs.push('Surname is required'); } else setErr('surname',false);
-    if(!val('firstName')){ setErr('firstName',true); errs.push('First Name is required'); } else setErr('firstName',false);
-    if(!val('sex')){ setErr('sex',true); errs.push('Sex is required'); } else setErr('sex',false);
-    if(!val('dob')){ setErr('dob',true); errs.push('Date of Birth is required'); } else setErr('dob',false);
-    if(!val('motherMaiden')){ setErr('motherMaiden',true); errs.push("Mother's Maiden Name is required"); } else setErr('motherMaiden',false);
-    if(!val('state')){ setErr('state',true); errs.push('State is required'); } else setErr('state',false);
-    if(!val('lga')){ setErr('lga',true); errs.push('LGA is required'); } else setErr('lga',false);
-    if(!val('resAddress')){ setErr('resAddress',true); errs.push('Residential Address is required'); } else setErr('resAddress',false);
-    const ph = val('phone');
-    if(!/^[0-9]{10,14}$/.test(ph.replace(/\s/g,''))){ setErr('phone',true); errs.push('Valid phone number required (10–14 digits)'); } else setErr('phone',false);
-    const em = val('email');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ setErr('email',true); errs.push('Valid email address required'); } else setErr('email',false);
-  }
-  if(n===2){
-    if(!radioValues['idTypeGroup']){ document.getElementById('idTypeErr').classList.add('show'); errs.push('Identity type required'); } else document.getElementById('idTypeErr').classList.remove('show');
-    if(!val('idNum')){ setErr('idNum',true); errs.push('ID Number is required'); } else setErr('idNum',false);
-    const bvn = val('bvn'), nin = val('nin');
-    if(bvn && !/^[0-9]{11}$/.test(bvn)){ setErr('bvn',true); errs.push('BVN must be exactly 11 digits'); } else setErr('bvn',false);
-    if(nin && !/^[0-9]{11}$/.test(nin)){ setErr('nin',true); errs.push('NIN must be exactly 11 digits'); } else setErr('nin',false);
-    document.getElementById('bvnWarn').textContent = !bvn ? '⚠ Required before disbursement' : '';
-    document.getElementById('ninWarn').textContent = !nin ? '⚠ Required before disbursement' : '';
-  }
-  if(n===3){
-    if(!radioValues['empGroup']){ document.getElementById('empErr').classList.add('show'); errs.push('Employment status required'); } else document.getElementById('empErr').classList.remove('show');
-    if(!val('occupation')){ setErr('occupation',true); errs.push('Occupation is required'); } else setErr('occupation',false);
-    if(!val('sourceIncome')){ setErr('sourceIncome',true); errs.push('Source of income is required'); } else setErr('sourceIncome',false);
-    if(!val('employerName')){ setErr('employerName',true); errs.push("Employer name is required"); } else setErr('employerName',false);
-    if(!val('employerAddress')){ setErr('employerAddress',true); errs.push('Employer address is required'); } else setErr('employerAddress',false);
-  }
-  if(n===4){
-    if(!val('accName')){ setErr('accName',true); errs.push('Account name is required'); } else setErr('accName',false);
-    if(!val('bankName')){ setErr('bankName',true); errs.push('Bank name is required'); } else setErr('bankName',false);
-    if(!/^[0-9]{10}$/.test(val('accNum'))){ setErr('accNum',true); errs.push('Account number must be exactly 10 digits'); } else setErr('accNum',false);
-  }
-  if(n===5){
-    const la = parseFloat(val('loanAmt'));
-    if(!la || la<=0){ setErr('loanAmt',true); errs.push('Valid loan amount is required'); } else setErr('loanAmt',false);
-    if(!radioValues['tenureGroup']){ document.getElementById('tenureErr').classList.add('show'); errs.push('Loan tenure is required'); } else document.getElementById('tenureErr').classList.remove('show');
-    if(!val('loanPurpose')){ setErr('loanPurpose',true); errs.push('Loan purpose is required'); } else setErr('loanPurpose',false);
-  }
-  if(n===6){
-    if(!val('nokName')){ setErr('nokName',true); errs.push('Next of Kin name is required'); } else setErr('nokName',false);
-    if(!val('nokSex')){ setErr('nokSex',true); errs.push('Next of Kin sex is required'); } else setErr('nokSex',false);
-    if(!val('nokRel')){ setErr('nokRel',true); errs.push('Relationship is required'); } else setErr('nokRel',false);
-    if(!val('nokPhone')){ setErr('nokPhone',true); errs.push('Next of Kin phone is required'); } else setErr('nokPhone',false);
-    if(!val('nokAddress')){ setErr('nokAddress',true); errs.push('Next of Kin address is required'); } else setErr('nokAddress',false);
-  }
-  if(n===7){
-    if(!val('gName')){ setErr('gName',true); errs.push('Guarantor name is required'); } else setErr('gName',false);
-    if(!val('gPhone')){ setErr('gPhone',true); errs.push('Guarantor phone is required'); } else setErr('gPhone',false);
-    if(!val('gAddress')){ setErr('gAddress',true); errs.push('Guarantor address is required'); } else setErr('gAddress',false);
-    const ge = val('gEmail');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ge)){ setErr('gEmail',true); errs.push('Valid guarantor email is required'); } else setErr('gEmail',false);
-    if(!val('gYears')){ setErr('gYears',true); errs.push('Years known is required'); } else setErr('gYears',false);
-    if(!val('gCompany')){ setErr('gCompany',true); errs.push("Guarantor's employer is required"); } else setErr('gCompany',false);
-    if(!val('gRole')){ setErr('gRole',true); errs.push('Job role is required'); } else setErr('gRole',false);
-    if(!val('gOfficeAddress')){ setErr('gOfficeAddress',true); errs.push('Office address is required'); } else setErr('gOfficeAddress',false);
-    if(!agreed){ document.getElementById('agreeErr').classList.add('show'); errs.push('Guarantor must accept the legal agreement'); }
-  }
-  return errs;
-}
-
-function next(n){
-  const errs = validateStep(n);
-  if(errs.length>0){ showSummary(errs); return; }
-  showStep(n+1);
-}
-function prev(n){ showStep(n-1); }
-
-// Number to words
-function numToWords(n){
-  if(n===0) return 'Zero';
-  const ones=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
-  const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-  function h(n){
-    if(n<20) return ones[n];
-    if(n<100) return tens[Math.floor(n/10)]+(n%10?' '+ones[n%10]:'');
-    return ones[Math.floor(n/100)]+' Hundred'+(n%100?' '+h(n%100):'');
-  }
-  let result='';
-  if(n>=1000000){ result+=h(Math.floor(n/1000000))+' Million '; n%=1000000; }
-  if(n>=1000){ result+=h(Math.floor(n/1000))+' Thousand '; n%=1000; }
-  if(n>0) result+=h(n);
-  return result.trim()+' Naira Only';
-}
-function updateWords(){
-  const v = parseFloat(document.getElementById('loanAmt').value)||0;
-  document.getElementById('loanWords').value = v>0 ? numToWords(v) : '';
-}
-
-// Review
-function buildReview(){
-  const rows = [
-    ['Full Name', `${val('title')} ${val('surname')} ${val('firstName')} ${val('otherName')}`.trim()],
-    ['Sex', val('sex')], ['Date of Birth', val('dob')],
-    ['Phone', val('phone')], ['Email', val('email')],
-    ['Residential Address', val('resAddress')],
-    ['Identity Type', radioValues['idTypeGroup']||'—'],
-    ['ID Number', val('idNum')],
-    ['BVN', val('bvn')||'⚠ Not provided'], ['NIN', val('nin')||'⚠ Not provided'],
-    ['Employment Status', radioValues['empGroup']||'—'],
-    ['Occupation', val('occupation')], ['Source of Income', val('sourceIncome')],
-    ['Employer', val('employerName')],
-    ['Bank', `${val('bankName')} · ${val('accNum')}`],
-    ['Account Name', val('accName')],
-    ['Loan Amount', `₦${parseFloat(val('loanAmt')||0).toLocaleString('en-NG',{minimumFractionDigits:2})}`],
-    ['Loan Tenure', radioValues['tenureGroup']||'—'],
-    ['Purpose', val('loanPurpose')],
-    ['Next of Kin', `${val('nokName')} (${val('nokRel')})`],
-    ['Guarantor', `${val('gName')} · ${val('gPhone')}`],
-  ];
-  const html = rows.map(([k,v])=>`
-    <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border)">
-      <span style="color:var(--muted);font-size:13px">${k}</span>
-      <span style="color:${v.includes('⚠')?'var(--orange)':'var(--text)'};font-size:13px;font-weight:600;text-align:right;max-width:60%">${v}</span>
-    </div>`).join('');
-  document.getElementById('reviewContent').innerHTML = `<div style="background:var(--navy2);border-radius:10px;padding:16px">${html}</div>`;
-}
-
-async function submitForm(){
-  const btn = document.getElementById('submitBtn');
-  btn.disabled = true;
-  btn.textContent = 'Submitting...';
-
-  const ref = 'KOV-'+Date.now().toString().slice(-8).toUpperCase();
-
-  const data = {
-    _subject: `New Loan Application — ${val('surname')} ${val('firstName')} [${ref}]`,
-    reference: ref,
-    // Personal
-    full_name: `${val('title')} ${val('surname')} ${val('firstName')} ${val('otherName')}`.trim(),
-    sex: val('sex'),
-    date_of_birth: val('dob'),
-    phone: val('phone'),
-    email: val('email'),
-    residential_address: val('resAddress'),
-    mailing_address: val('mailAddress'),
-    state: val('state'),
-    lga: val('lga'),
-    nationality: val('nationality'),
-    mothers_maiden_name: val('motherMaiden'),
-    // Identity
-    identity_type: radioValues['idTypeGroup']||'',
-    id_number: val('idNum'),
-    id_issued: val('idIssued'),
-    id_expiry: val('idExpiry'),
-    bvn: val('bvn')||'Not provided',
-    nin: val('nin')||'Not provided',
-    // Employment
-    employment_status: radioValues['empGroup']||'',
-    occupation: val('occupation'),
-    source_of_income: val('sourceIncome'),
-    employer_name: val('employerName'),
-    employer_phone: val('employerPhone'),
-    employer_address: val('employerAddress'),
-    // Bank
-    account_name: val('accName'),
-    bank_name: val('bankName'),
-    account_number: val('accNum'),
-    // Loan
-    loan_amount: `₦${parseFloat(val('loanAmt')||0).toLocaleString('en-NG',{minimumFractionDigits:2})}`,
-    loan_amount_words: val('loanWords'),
-    loan_tenure: radioValues['tenureGroup']||'',
-    loan_purpose: val('loanPurpose'),
-    // Next of Kin
-    nok_name: val('nokName'),
-    nok_sex: val('nokSex'),
-    nok_relationship: val('nokRel'),
-    nok_phone: val('nokPhone'),
-    nok_email: val('nokEmail'),
-    nok_address: val('nokAddress'),
-    // Guarantor
-    guarantor_name: val('gName'),
-    guarantor_phone: val('gPhone'),
-    guarantor_address: val('gAddress'),
-    guarantor_email: val('gEmail'),
-    guarantor_years_known: val('gYears'),
-    guarantor_employer: val('gCompany'),
-    guarantor_role: val('gRole'),
-    guarantor_office_phone: val('gWorkPhone'),
-    guarantor_office_email: val('gOfficeEmail'),
-    guarantor_office_address: val('gOfficeAddress'),
-  };
-
-  try {
-    const res = await fetch('https://formspree.io/f/mlgkooqg', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data),
+async function sendMsg(){
+  const name=document.getElementById('cf-name').value.trim();
+  const phone=document.getElementById('cf-phone').value.trim();
+  const email=document.getElementById('cf-email').value.trim();
+  const interest=document.getElementById('cf-interest').value;
+  const msg=document.getElementById('cf-msg').value.trim();
+  if(!name||!phone||!msg){alert('Please fill in your name, phone, and message.');return;}
+  const btn=document.querySelector('.cf-btn');
+  btn.textContent='Sending...';btn.disabled=true;
+  try{
+    const res=await fetch('https://formspree.io/f/mlgkooqg',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:`💬 Website Enquiry — ${name}`,name,phone,email,interest,message:msg})
     });
     if(res.ok){
-      document.getElementById('refNum').textContent = ref;
-      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-      document.getElementById('progressBars').style.display='none';
-      document.getElementById('stepLabel').style.display='none';
-      document.getElementById('errSummary').style.display='none';
-      document.getElementById('successScreen').classList.add('show');
-      window.scrollTo(0,0);
-    } else {
-      btn.disabled = false;
-      btn.textContent = '✓ Submit Application';
-      alert('Submission failed. Please check your connection and try again.');
-    }
-  } catch(e){
-    btn.disabled = false;
-    btn.textContent = '✓ Submit Application';
-    alert('Submission failed. Please check your connection and try again.');
-  }
+      btn.textContent='✓ Message Sent!';
+      btn.style.background='#4caf7d';
+      document.getElementById('cf-name').value='';
+      document.getElementById('cf-phone').value='';
+      document.getElementById('cf-email').value='';
+      document.getElementById('cf-interest').value='';
+      document.getElementById('cf-msg').value='';
+      setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';btn.disabled=false;},3000);
+    }else{throw new Error();}
+  }catch{btn.textContent='Send Message →';btn.disabled=false;alert('Failed to send. Please WhatsApp us directly.');}
 }
+
+// Smooth active nav
+window.addEventListener('scroll',()=>{
+  const nav=document.querySelector('nav');
+  nav.style.boxShadow=window.scrollY>20?'0 4px 30px rgba(0,0,0,.4)':'0 2px 20px rgba(0,0,0,.3)';
+});
 </script>
 </body>
 </html>
