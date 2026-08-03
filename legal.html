@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Pages — KengaOmega Ventures</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#0d1f4e;--navydark:#07112e;--gold:#c9a84c;--text:#333;--muted:#666;--light:#f8f9ff;--border:#e0e4f0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:#fff;}
+nav{background:var(--navy);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-mark{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--navydark);font-size:14px;}
+.nav-name{color:#fff;font-weight:800;font-size:15px;}
+.nav-name span{color:var(--gold);}
+.nav-back{color:var(--gold);text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(201,168,76,.4);padding:7px 14px;border-radius:8px;}
+
+.tabs{background:var(--light);border-bottom:1px solid var(--border);padding:0 5%;display:flex;gap:4px;overflow-x:auto;}
+.tab{padding:16px 20px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:.2s;}
+.tab.active{color:var(--navy);border-bottom-color:var(--gold);}
+
+.content{max-width:800px;margin:0 auto;padding:50px 24px 80px;}
+.page{display:none;}
+.page.active{display:block;}
+
+.page-header{margin-bottom:40px;}
+.page-tag{display:inline-block;background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:12px;}
+.page-header h1{font-size:clamp(24px,4vw,36px);font-weight:900;color:var(--navy);margin-bottom:10px;}
+.page-header .meta{color:var(--muted);font-size:13px;}
+
+h2{font-size:18px;font-weight:800;color:var(--navy);margin:32px 0 12px;padding-top:8px;border-top:2px solid var(--light);}
+h2:first-of-type{border-top:none;}
+p{font-size:14px;line-height:1.8;color:var(--text);margin-bottom:12px;}
+ul,ol{padding-left:20px;margin-bottom:12px;}
+li{font-size:14px;line-height:1.8;color:var(--text);margin-bottom:4px;}
+.highlight{background:rgba(201,168,76,.08);border-left:4px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin:20px 0;}
+.highlight p{margin:0;font-size:13px;color:var(--navy);}
+.contact-box{background:var(--navy);border-radius:12px;padding:24px;margin-top:40px;text-align:center;}
+.contact-box h3{color:#fff;font-weight:800;margin-bottom:8px;}
+.contact-box p{color:#8a9cc7;font-size:13px;margin-bottom:16px;}
+.contact-box a{color:var(--gold);text-decoration:none;font-weight:700;}
+
+footer{background:var(--navydark);padding:24px 5%;text-align:center;}
+footer p{color:#8a9cc7;font-size:12px;}
+footer span{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://fewebiyi-beep.github.io/kengaomega-apply" class="nav-logo">
+    <div class="nav-mark">KΩ</div>
+    <div class="nav-name">KengaOmega <span>Ventures</span></div>
+  </a>
+  <a href="https://fewebiyi-beep.github.io/kengaomega-apply" class="nav-back">← Back to Website</a>
+</nav>
+
+<div class="tabs">
+  <div class="tab active" onclick="showPage('privacy',this)">Privacy Policy</div>
+  <div class="tab" onclick="showPage('terms',this)">Terms & Conditions</div>
+  <div class="tab" onclick="showPage('refund',this)">Refund Policy</div>
+</div>
+
+<div class="content">
+
+  <!-- PRIVACY POLICY -->
+  <div class="page active" id="privacy">
+    <div class="page-header">
+      <div class="page-tag">LEGAL</div>
+      <h1>Privacy Policy</h1>
+      <div class="meta">Last updated: 1st July 2026 · Effective immediately</div>
+    </div>
+
+    <div class="highlight"><p>KengaOmega Ventures is committed to protecting your personal information. This policy explains what we collect, how we use it, and your rights.</p></div>
+
+    <h2>1. Who We Are</h2>
+    <p>KengaOmega Ventures is a retail, trading, and financial services business based in Badore, Ajah, Lagos, Nigeria. We provide daily essentials, personal shopping services, and short-term loan products to individuals and small businesses.</p>
+    <p><strong>Contact:</strong> kengaventures@gmail.com · 08099906616</p>
+
+    <h2>2. Information We Collect</h2>
+    <p>When you apply for a loan or use our services, we may collect:</p>
+    <ul>
+      <li>Full name, date of birth, and gender</li>
+      <li>Contact details — phone number and email address</li>
+      <li>Residential and mailing address</li>
+      <li>Government-issued ID details (NIN, BVN, Passport, Driver's Licence, Voter's Card)</li>
+      <li>Employment and income information</li>
+      <li>Bank account details</li>
+      <li>Guarantor information</li>
+      <li>Transaction and repayment history</li>
+    </ul>
+
+    <h2>3. How We Use Your Information</h2>
+    <ul>
+      <li>To process and manage your loan application</li>
+      <li>To verify your identity and assess creditworthiness</li>
+      <li>To communicate with you about your account, repayments, and services</li>
+      <li>To process payments and record transactions</li>
+      <li>To comply with legal and regulatory obligations</li>
+      <li>To improve our products and services</li>
+    </ul>
+
+    <h2>4. How We Protect Your Information</h2>
+    <p>We take reasonable steps to protect your personal information from unauthorised access, use, or disclosure. Your data is stored securely and accessed only by authorised personnel on a need-to-know basis.</p>
+
+    <h2>5. Sharing Your Information</h2>
+    <p>We do not sell or rent your personal information to third parties. We may share your information with:</p>
+    <ul>
+      <li>Payment processors (e.g. Flutterwave) to facilitate transactions</li>
+      <li>Legal or regulatory authorities when required by law</li>
+      <li>Service providers who assist in our business operations, under strict confidentiality agreements</li>
+    </ul>
+
+    <h2>6. Data Retention</h2>
+    <p>We retain your personal information for as long as necessary to fulfil the purposes outlined in this policy, or as required by law. Loan records are typically retained for a minimum of 6 years after the loan is closed.</p>
+
+    <h2>7. Your Rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>Access the personal information we hold about you</li>
+      <li>Request correction of inaccurate information</li>
+      <li>Request deletion of your data (subject to legal obligations)</li>
+      <li>Withdraw consent for marketing communications at any time</li>
+    </ul>
+
+    <h2>8. Cookies</h2>
+    <p>Our website uses minimal browser storage to improve your experience. We do not use tracking cookies or share browsing data with advertisers.</p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated effective date. We encourage you to review this policy periodically.</p>
+
+    <h2>10. Contact Us</h2>
+    <p>If you have any questions or concerns about this Privacy Policy, please contact us at:</p>
+    <div class="contact-box">
+      <h3>KengaOmega Ventures</h3>
+      <p>No. 5 Onanefe Schuller Street, off Olusegun Ajayi Street,<br>Rockstone Ville Estate, Bakery Bus Stop, Badore, Ajah, Lagos.</p>
+      <p><a href="mailto:kengaventures@gmail.com">kengaventures@gmail.com</a> · <a href="tel:08099906616">08099906616</a></p>
+    </div>
+  </div>
+
+  <!-- TERMS & CONDITIONS -->
+  <div class="page" id="terms">
+    <div class="page-header">
+      <div class="page-tag">LEGAL</div>
+      <h1>Terms & Conditions</h1>
+      <div class="meta">Last updated: 1st July 2026 · Effective immediately</div>
+    </div>
+
+    <div class="highlight"><p>By using our services or applying for a loan, you agree to these Terms & Conditions. Please read them carefully before proceeding.</p></div>
+
+    <h2>1. Introduction</h2>
+    <p>These Terms & Conditions govern your use of KengaOmega Ventures' services including our loan products, daily essentials, and personal shopping services. By accessing our website or submitting an application, you agree to be bound by these terms.</p>
+
+    <h2>2. Loan Terms</h2>
+    <ul>
+      <li>All loans are subject to approval at the sole discretion of KengaOmega Ventures</li>
+      <li>Interest is charged at <strong>7% per month on a reducing balance basis</strong></li>
+      <li>A processing fee applies depending on the loan amount</li>
+      <li>Late repayments attract a <strong>5% penalty after 3 days</strong> of the due date</li>
+      <li>Loans must be repaid within the agreed tenure</li>
+      <li>Providing false information on an application is grounds for immediate rejection and may be reported to relevant authorities</li>
+    </ul>
+
+    <h2>3. Guarantor Obligations</h2>
+    <p>By signing as a guarantor, you agree to be personally liable for the full outstanding balance of the loan in the event that the borrower defaults. This is a legally binding commitment.</p>
+
+    <h2>4. Eligibility</h2>
+    <p>To be eligible for a loan, applicants must:</p>
+    <ul>
+      <li>Be at least 18 years of age</li>
+      <li>Reside or work in Nigeria</li>
+      <li>Provide valid government-issued identification</li>
+      <li>Provide a valid BVN and NIN prior to disbursement</li>
+      <li>Provide a guarantor who meets our requirements</li>
+    </ul>
+
+    <h2>5. Daily Essentials & Personal Shopping</h2>
+    <ul>
+      <li>Prices are subject to market fluctuations and may change without prior notice</li>
+      <li>Bulk purchases attract discounts at our discretion</li>
+      <li>Delivery charges apply based on location and will be communicated before order confirmation</li>
+      <li>Special orders are subject to availability and may require advance payment</li>
+      <li>We reserve the right to decline any order we are unable to fulfil</li>
+    </ul>
+
+    <h2>6. Payment</h2>
+    <p>Payments can be made via bank transfer, card payment through our secure payment gateway (Flutterwave), or cash as agreed. All payments must be made in Nigerian Naira (NGN).</p>
+
+    <h2>7. Limitation of Liability</h2>
+    <p>KengaOmega Ventures shall not be liable for any indirect, incidental, or consequential loss arising from the use of our services. Our total liability in any circumstance shall not exceed the amount paid by you for the specific service in question.</p>
+
+    <h2>8. Governing Law</h2>
+    <p>These Terms & Conditions are governed by the laws of the Federal Republic of Nigeria. Any disputes shall be subject to the jurisdiction of Nigerian courts.</p>
+
+    <h2>9. Amendments</h2>
+    <p>We reserve the right to update these Terms & Conditions at any time. Continued use of our services after changes constitutes acceptance of the revised terms.</p>
+
+    <h2>10. Contact Us</h2>
+    <div class="contact-box">
+      <h3>Questions about our Terms?</h3>
+      <p>We are happy to clarify anything. Reach out to us directly.</p>
+      <p><a href="mailto:kengaventures@gmail.com">kengaventures@gmail.com</a> · <a href="tel:08099906616">08099906616</a></p>
+    </div>
+  </div>
+
+  <!-- REFUND POLICY -->
+  <div class="page" id="refund">
+    <div class="page-header">
+      <div class="page-tag">LEGAL</div>
+      <h1>Refund Policy</h1>
+      <div class="meta">Last updated: 1st July 2026 · Effective immediately</div>
+    </div>
+
+    <div class="highlight"><p>We want you to be completely satisfied with our products and services. This policy outlines the conditions under which refunds may be granted.</p></div>
+
+    <h2>1. Daily Essentials & Products</h2>
+    <p>We accept refund or exchange requests for products under the following conditions:</p>
+    <ul>
+      <li>The item received is damaged, defective, or significantly different from what was ordered</li>
+      <li>The request is made within <strong>24 hours</strong> of receiving the item</li>
+      <li>The item is unused and in its original condition and packaging</li>
+      <li>Proof of purchase is provided</li>
+    </ul>
+    <p>Refunds will be processed within <strong>3–5 business days</strong> via the original payment method or bank transfer.</p>
+
+    <h2>2. Non-Refundable Items</h2>
+    <p>The following items are not eligible for refund:</p>
+    <ul>
+      <li>Perishable goods (food items, dairy products) once delivered</li>
+      <li>Items that have been opened, used, or tampered with</li>
+      <li>Items damaged after delivery due to customer mishandling</li>
+      <li>Special order or custom items arranged at the customer's request</li>
+    </ul>
+
+    <h2>3. Personal Shopping Service</h2>
+    <ul>
+      <li>Service fees for personal shopping are non-refundable once the shopping has been completed</li>
+      <li>If an item purchased on your behalf is found to be defective, we will facilitate an exchange or refund from the original vendor where possible</li>
+      <li>Delivery charges are non-refundable once delivery has been made</li>
+    </ul>
+
+    <h2>4. Loan-Related Payments</h2>
+    <ul>
+      <li>Processing fees are non-refundable once a loan has been disbursed</li>
+      <li>Overpayments on loan repayments will be credited to your loan account or refunded within 5 business days upon written request</li>
+      <li>Payments made in error should be reported immediately to kengaventures@gmail.com</li>
+    </ul>
+
+    <h2>5. How to Request a Refund</h2>
+    <p>To request a refund, please contact us through any of the following:</p>
+    <ul>
+      <li>Email: kengaventures@gmail.com</li>
+      <li>WhatsApp/Phone: 08099906616</li>
+      <li>Include your name, order details, reason for refund, and proof of purchase</li>
+    </ul>
+    <p>We will review your request and respond within <strong>48 hours</strong>.</p>
+
+    <h2>6. Dispute Resolution</h2>
+    <p>If you are not satisfied with our response to your refund request, you may escalate the matter in writing to kengaventures@gmail.com marked <strong>"Formal Dispute"</strong>. We are committed to resolving all disputes fairly and promptly.</p>
+
+    <div class="contact-box">
+      <h3>Need a Refund?</h3>
+      <p>Contact us and we will resolve it as quickly as possible.</p>
+      <p><a href="mailto:kengaventures@gmail.com">kengaventures@gmail.com</a> · <a href="https://wa.me/2348099906616" target="_blank">WhatsApp Us</a></p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 <span>KengaOmega Ventures</span>. All rights reserved. Badore, Ajah, Lagos, Nigeria.</p>
+</footer>
+
+<script>
+function showPage(id, tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
