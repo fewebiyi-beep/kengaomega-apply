@@ -152,6 +152,73 @@ footer{background:var(--navydark);padding:50px 5% 24px;}
   .shopping-hero{flex-direction:column;text-align:center;padding:36px 24px;}
   .shopping-hero .sh-icon{font-size:60px;}
 }
+
+/* SHOP */
+.shop{background:#fff;}
+.shop-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px;}
+.sf{border:1px solid var(--border);background:#fff;color:var(--navy);padding:8px 16px;border-radius:30px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;}
+.sf.on,.sf:hover{background:var(--navy);color:#fff;border-color:var(--navy);}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;max-width:1200px;margin:0 auto;}
+.pc{border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:.2s;}
+.pc:hover{box-shadow:0 10px 30px rgba(13,31,78,.12);transform:translateY(-3px);}
+.pc-img{aspect-ratio:1/1;background:#fff;border-bottom:1px solid var(--border);}
+.pc-img svg{width:100%;height:100%;display:block;}.pc-img img{width:100%;height:100%;display:block;object-fit:contain;padding:10px;}
+.pc-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.pc-cat{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:800;}
+.pc h3{font-size:15px;color:var(--navy);font-weight:800;line-height:1.3;}
+.pc-size{width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;}
+.pc-one{font-size:13px;color:var(--muted);padding:8px 0;}
+.pc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;}
+.pc-price{font-size:18px;font-weight:900;color:var(--navy);}
+.pc-add{background:var(--gold);border:none;color:#000;font-weight:800;font-size:12px;padding:9px 12px;border-radius:8px;cursor:pointer;font-family:inherit;white-space:nowrap;}
+.pc-add:hover{background:var(--goldlight);}
+.pc-add.done{background:#4caf7d;color:#fff;}
+.shop-note{max-width:1200px;margin:24px auto 0;font-size:13px;color:var(--muted);text-align:center;line-height:1.7;}
+.k-fab{position:fixed;right:20px;bottom:20px;z-index:1100;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:40px;padding:12px 20px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.3);font-family:inherit;display:none;}
+.k-fab.show{display:block;}
+.k-ov{position:fixed;inset:0;background:rgba(7,17,46,.55);z-index:1200;display:none;}
+.k-ov.open{display:block;}
+.k-drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:1300;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;}
+.k-drawer.open{transform:none;}
+.k-head{background:var(--navy);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;}
+.k-head h3{font-size:17px;}
+.k-x{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;line-height:1;}
+.k-items{flex:1;overflow:auto;padding:16px 20px;}
+.k-it{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+.k-it .t{flex:1;font-size:13px;}
+.k-it .t b{display:block;color:var(--navy);}
+.k-q{display:flex;align-items:center;gap:6px;}
+.k-q button{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:#fff;font-weight:800;cursor:pointer;}
+.k-lt{font-weight:800;color:var(--navy);font-size:13px;min-width:70px;text-align:right;}
+.k-empty{color:var(--muted);font-size:14px;text-align:center;padding:40px 0;}
+.k-foot{border-top:1px solid var(--border);padding:16px 20px;display:flex;flex-direction:column;gap:8px;}
+.k-sum{display:flex;justify-content:space-between;font-weight:900;color:var(--navy);font-size:16px;}
+.k-small{font-size:11.5px;color:var(--muted);line-height:1.5;}
+.k-foot input,.k-foot textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;}
+.k-send{background:#25d366;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;}
+/* HOW TO BUY */
+.howbuy{background:var(--light);}
+.hb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;max-width:1200px;margin:0 auto;}
+.hb{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px;}
+.hb .n{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.hb h3{color:var(--navy);font-size:15px;font-weight:800;margin-bottom:6px;}
+.hb p,.hb li{font-size:13px;color:var(--muted);line-height:1.6;}
+.hb ul{padding-left:18px;}
+.hb-pay{max-width:1200px;margin:22px auto 0;background:var(--navy);border-radius:16px;padding:24px;color:#ccd;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+.hb-pay h4{color:var(--gold);font-size:14px;margin-bottom:6px;}
+.hb-pay p{font-size:13px;line-height:1.6;}
+
+/* MUN */
+.mun{background:#fff;}
+.mun-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1100px;margin:0 auto;}
+.mun-card{border:1px solid var(--border);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px;}
+.mun-card .tag{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:800;}
+.mun-card h3{color:var(--navy);font-size:18px;font-weight:800;}
+.mun-card p,.mun-card li{font-size:13.5px;color:var(--muted);line-height:1.6;}
+.mun-fees{list-style:none;border-top:1px solid var(--border);}
+.mun-fees li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);}
+.mun-fees b{color:var(--navy);}
+.mun-btn{margin-top:auto;align-self:flex-start;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:11px 18px;border-radius:8px;}
 </style>
 </head>
 <body>
@@ -167,10 +234,13 @@ footer{background:var(--navydark);padding:50px 5% 24px;}
   </a>
   <div class="nav-links">
     <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#how-to-buy">How to Buy</a>
+    <a href="#mun">MUN</a>
     <a href="#essentials">Essentials</a>
     <a href="#shopping">Shopping</a>
     <a href="#contact">Contact</a>
-    <a href="https://wa.me/2348037011660?text=Hello%20KengaOmega%20Ventures%2C%20I%20would%20like%20to%20order%20some%20products." target="_blank" class="nav-cta">Order Now →</a>
+    <a href="#shop" class="nav-cta">Shop Now →</a>
   </div>
   <div class="hamburger" onclick="toggleMenu()">
     <span></span><span></span><span></span>
@@ -178,6 +248,9 @@ footer{background:var(--navydark);padding:50px 5% 24px;}
 </nav>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#shop" onclick="toggleMenu()">Shop</a>
+  <a href="#how-to-buy" onclick="toggleMenu()">How to Buy</a>
+  <a href="#mun" onclick="toggleMenu()">KaleidoscopeMUN</a>
   <a href="#essentials" onclick="toggleMenu()">Daily Essentials</a>
   <a href="#shopping" onclick="toggleMenu()">Personal Shopping</a>
   <a href="#contact" onclick="toggleMenu()">Contact</a>
@@ -190,7 +263,7 @@ footer{background:var(--navydark);padding:50px 5% 24px;}
     <h1>Empowering Lives.<br><span>Meeting Needs.</span><br>Building Tomorrow.</h1>
     <p>KengaOmega Ventures is your trusted partner for quality daily essentials and personal shopping — delivered to your door with integrity, warmth, and care. Based in Ajah, Lagos, delivering across Nigeria.</p>
     <div class="hero-btns">
-      <a href="#essentials" class="btn-primary">🛒 Shop Essentials →</a>
+      <a href="#shop" class="btn-primary">🛒 Shop Now →</a>
       <a href="#shopping" class="btn-secondary">🛍️ Personal Shopping</a>
     </div>
     <div class="hero-stats">
@@ -230,6 +303,232 @@ footer{background:var(--navydark);padding:50px 5% 24px;}
   </div>
 </section>
 
+
+<!-- SHOP -->
+<section class="shop" id="shop">
+  <div class="section-header">
+    <div class="section-tag">Shop</div>
+    <h2>Shop Our Products</h2>
+    <p>Choose your items and sizes, add them to your basket, and send us your order. We confirm the total, you pay, and we deliver.</p>
+  </div>
+  <div class="shop-filters"><button class="sf on" onclick="kFilter('all',this)">All</button><button class="sf" onclick="kFilter('Groceries',this)">Groceries</button><button class="sf" onclick="kFilter('Beverages',this)">Beverages</button><button class="sf" onclick="kFilter('Laundry',this)">Laundry</button><button class="sf" onclick="kFilter('Cleaning',this)">Cleaning</button><button class="sf" onclick="kFilter('Personal Care',this)">Personal Care</button><button class="sf" onclick="kFilter('Baby',this)">Baby</button><button class="sf" onclick="kFilter('Household',this)">Household</button></div>
+  <div class="pc-grid">
+<div class="pc" data-cat="Groceries" id="pc-rice">
+  <div class="pc-img"><img id="pi-rice" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/37/3810993/1.jpg?1084" alt="Big Bull Rice 5kg" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#fff7e6"/><path d="M34 30h52l6 70H28z" fill="#f4ecd8" stroke="#c9a84c" stroke-width="3"/><path d="M34 30q26-10 52 0" fill="none" stroke="#c9a84c" stroke-width="3"/><rect x="40" y="56" width="40" height="22" rx="4" fill="#0d1f4e"/><circle cx="52" cy="92" r="2" fill="#c9a84c"/><circle cx="60" cy="90" r="2" fill="#c9a84c"/><circle cx="68" cy="92" r="2" fill="#c9a84c"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Groceries</div>
+    <h3>Big Bull Rice</h3>
+    <select class="pc-size" aria-label="Size for Big Bull Rice" onchange="kShowPrice('rice',this.value)"><option value="0">5kg — ₦9,092</option><option value="1">10kg — ₦15,766</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-rice">₦9,092</div>
+    <button class="pc-add" onclick="kAdd('rice')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Groceries" id="pc-poweroil">
+  <div class="pc-img"><img id="pi-poweroil" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/76/1450024/1.jpg?5741" alt="Power Oil 1.4L" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#fffbe6"/><rect x="52" y="16" width="16" height="10" rx="2" fill="#c0392b"/><path d="M50 26h20l6 14v62a6 6 0 0 1-6 6H50a6 6 0 0 1-6-6V40z" fill="#f7d23e" stroke="#d4a017" stroke-width="2"/><rect x="46" y="58" width="28" height="22" rx="3" fill="#c0392b"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Groceries</div>
+    <h3>Power Oil</h3>
+    <select class="pc-size" aria-label="Size for Power Oil" onchange="kShowPrice('poweroil',this.value)"><option value="0">1.4L — ₦6,812</option><option value="1">2.6L — ₦11,775</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-poweroil">₦6,812</div>
+    <button class="pc-add" onclick="kAdd('poweroil')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Groceries" id="pc-knorr">
+  <div class="pc-img"><img id="pi-knorr" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/69/262389/1.jpg?3953" alt="Knorr Chicken Seasoning Cubes 50 × 8g pack" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#fff2e6"/><rect x="26" y="38" width="68" height="50" rx="6" fill="#e67e22"/><rect x="26" y="38" width="68" height="14" rx="6" fill="#d35400"/><rect x="36" y="60" width="16" height="16" rx="2" fill="#fff3d6"/><rect x="56" y="60" width="16" height="16" rx="2" fill="#fff3d6"/><rect x="76" y="64" width="10" height="12" rx="2" fill="#fff3d6"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Groceries</div>
+    <h3>Knorr Chicken Seasoning Cubes</h3>
+    <select class="pc-size" aria-label="Size for Knorr Chicken Seasoning Cubes" onchange="kShowPrice('knorr',this.value)"><option value="0">50 × 8g pack — ₦1,880</option><option value="1">Carton – 14 packs — ₦27,050</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-knorr">₦1,880</div>
+    <button class="pc-add" onclick="kAdd('knorr')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Beverages" id="pc-milo">
+  <div class="pc-img"><img id="pi-milo" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/21/924809/1.jpg?7866" alt="Milo 20g sachet" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#eaf6ea"/><path d="M38 22h44v76l-6-4-5 4-5-4-6 4-5-4-6 4-5-4-6 4z" fill="#2e7d32"/><rect x="38" y="22" width="44" height="8" fill="#1b5e20"/><circle cx="60" cy="58" r="13" fill="#6d4c41"/><path d="M53 58h14" stroke="#fff" stroke-width="2"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Beverages</div>
+    <h3>Milo</h3>
+    <select class="pc-size" aria-label="Size for Milo" onchange="kShowPrice('milo',this.value)"><option value="0">20g sachet — ₦190</option><option value="1">20g × 200 sachets — ₦37,499</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-milo">₦190</div>
+    <button class="pc-add" onclick="kAdd('milo')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Laundry" id="pc-vivadet">
+  <div class="pc-img"><img id="pi-vivadet" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/96/8424914/1.jpg?7564" alt="Viva Detergent 800g" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#e8f3fd"/><path d="M32 30h56v68H32z" fill="#1e88e5"/><path d="M32 30l8-10h40l8 10z" fill="#1565c0"/><circle cx="60" cy="64" r="16" fill="#fff"/><circle cx="54" cy="60" r="4" fill="#90caf9"/><circle cx="64" cy="68" r="5" fill="#90caf9"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Laundry</div>
+    <h3>Viva Detergent</h3>
+    <select class="pc-size" aria-label="Size for Viva Detergent" onchange="kShowPrice('vivadet',this.value)"><option value="0">800g — ₦1,985</option><option value="1">1.7kg — ₦4,175</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-vivadet">₦1,985</div>
+    <button class="pc-add" onclick="kAdd('vivadet')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Laundry" id="pc-vivabar">
+  <div class="pc-img"><img id="pi-vivabar" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/85/8424914/1.jpg?8001" alt="Viva Bar Soap 250g Ankara" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#fdecf3"/><rect x="24" y="46" width="72" height="34" rx="12" fill="#f06292"/><rect x="34" y="54" width="52" height="18" rx="9" fill="#f8bbd0"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Laundry</div>
+    <h3>Viva Bar Soap</h3>
+    <select class="pc-size" aria-label="Size for Viva Bar Soap" onchange="kShowPrice('vivabar',this.value)"><option value="0">250g Ankara — ₦640</option><option value="1">250g Lemon — ₦760</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-vivabar">₦640</div>
+    <button class="pc-add" onclick="kAdd('vivabar')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Cleaning" id="pc-mamalemon">
+  <div class="pc-img"><img id="pi-mamalemon" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/89/3552024/1.jpg?3389" alt="Mama Lemon Dishwashing Liquid 1100ml" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#fffde7"/><rect x="54" y="14" width="12" height="12" rx="2" fill="#fbc02d"/><path d="M48 26h24v8l6 8v58a6 6 0 0 1-6 6H48a6 6 0 0 1-6-6V42l6-8z" fill="#fdd835" stroke="#f9a825" stroke-width="2"/><circle cx="60" cy="70" r="10" fill="#8bc34a"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Cleaning</div>
+    <h3>Mama Lemon Dishwashing Liquid</h3>
+    <select class="pc-size" aria-label="Size for Mama Lemon Dishwashing Liquid" onchange="kShowPrice('mamalemon',this.value)"><option value="0">1100ml — ₦3,880</option><option value="1">1100ml × 12 — ₦46,500</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-mamalemon">₦3,880</div>
+    <button class="pc-add" onclick="kAdd('mamalemon')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Cleaning" id="pc-vivadish">
+  <div class="pc-img"><img id="pi-vivadish" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/34/8424914/1.jpg?2217" alt="Viva Dishwashing Liquid 300ml" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#edf7ed"/><rect x="54" y="14" width="12" height="12" rx="2" fill="#2e7d32"/><path d="M48 26h24v8l6 8v58a6 6 0 0 1-6 6H48a6 6 0 0 1-6-6V42l6-8z" fill="#66bb6a" stroke="#388e3c" stroke-width="2"/><rect x="48" y="62" width="24" height="16" rx="3" fill="#fff"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Cleaning</div>
+    <h3>Viva Dishwashing Liquid</h3>
+    <select class="pc-size" aria-label="Size for Viva Dishwashing Liquid" onchange="kShowPrice('vivadish',this.value)"><option value="0">300ml — ₦755</option><option value="1">1000ml — ₦2,400</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-vivadish">₦755</div>
+    <button class="pc-add" onclick="kAdd('vivadish')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Cleaning" id="pc-harpic">
+  <div class="pc-img"><img id="pi-harpic" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/64/181729/1.jpg?8345" alt="Harpic Toilet Cleaner 450ml" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#e3f2fd"/><path d="M46 20h18l14 10-6 6-8-4v10h-18z" fill="#1565c0"/><path d="M44 42h32v56a6 6 0 0 1-6 6H50a6 6 0 0 1-6-6z" fill="#42a5f5"/><rect x="48" y="64" width="24" height="18" rx="3" fill="#fff"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Cleaning</div>
+    <h3>Harpic Toilet Cleaner</h3>
+    <div class="pc-one">450ml</div>
+    <div class="pc-row"><div class="pc-price" id="pp-harpic">₦6,500</div>
+    <button class="pc-add" onclick="kAdd('harpic')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Cleaning" id="pc-hypo">
+  <div class="pc-img"><img id="pi-hypo" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/25/1135814/1.jpg?8306" alt="Hypo Toilet Cleaner 450ml × 2" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#e0f2f1"/><path d="M30 30h14l10 8-4 4-6-3v7H30z" fill="#00897b"/><path d="M28 46h24v50a5 5 0 0 1-5 5H33a5 5 0 0 1-5-5z" fill="#26a69a"/><path d="M66 30h14l10 8-4 4-6-3v7H66z" fill="#00897b"/><path d="M64 46h24v50a5 5 0 0 1-5 5H69a5 5 0 0 1-5-5z" fill="#26a69a"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Cleaning</div>
+    <h3>Hypo Toilet Cleaner</h3>
+    <div class="pc-one">450ml × 2</div>
+    <div class="pc-row"><div class="pc-price" id="pp-hypo">₦9,999</div>
+    <button class="pc-add" onclick="kAdd('hypo')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Personal Care" id="pc-closeup">
+  <div class="pc-img"><img id="pi-closeup" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/32/416689/1.jpg?3424" alt="Close-Up Toothpaste 130g" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#fdecea"/><path d="M22 50h66l12 8v4l-12 8H22z" fill="#e53935"/><rect x="100" y="56" width="8" height="10" rx="2" fill="#fff"/><rect x="30" y="54" width="40" height="12" rx="3" fill="#fff"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Personal Care</div>
+    <h3>Close-Up Toothpaste</h3>
+    <select class="pc-size" aria-label="Size for Close-Up Toothpaste" onchange="kShowPrice('closeup',this.value)"><option value="0">130g — ₦975</option><option value="1">175g — ₦1,150</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-closeup">₦975</div>
+    <button class="pc-add" onclick="kAdd('closeup')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Personal Care" id="pc-pepsodent">
+  <div class="pc-img"><img id="pi-pepsodent" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/21/316248/1.jpg?5376" alt="Pepsodent Toothpaste 130g" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#e8f3fd"/><path d="M22 50h66l12 8v4l-12 8H22z" fill="#1e88e5"/><rect x="100" y="56" width="8" height="10" rx="2" fill="#fff"/><rect x="30" y="54" width="40" height="12" rx="3" fill="#fff"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Personal Care</div>
+    <h3>Pepsodent Toothpaste</h3>
+    <select class="pc-size" aria-label="Size for Pepsodent Toothpaste" onchange="kShowPrice('pepsodent',this.value)"><option value="0">130g — ₦1,070</option><option value="1">130g × 2 — ₦2,130</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-pepsodent">₦1,070</div>
+    <button class="pc-add" onclick="kAdd('pepsodent')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Personal Care" id="pc-premier">
+  <div class="pc-img"><img id="pi-premier" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/95/2837914/1.jpg?6080" alt="Premier Soap 55g" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#fff5e8"/><rect x="28" y="48" width="64" height="30" rx="12" fill="#ffb74d"/><rect x="38" y="55" width="44" height="16" rx="8" fill="#ffe0b2"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Personal Care</div>
+    <h3>Premier Soap</h3>
+    <div class="pc-one">55g</div>
+    <div class="pc-row"><div class="pc-price" id="pp-premier">₦240</div>
+    <button class="pc-add" onclick="kAdd('premier')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Baby" id="pc-kisskids">
+  <div class="pc-img"><img id="pi-kisskids" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/66/2544862/1.jpg?3174" alt="Kiss Kids Diapers 10-pack bag" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#f1ecfb"/><rect x="28" y="26" width="64" height="72" rx="10" fill="#7e57c2"/><path d="M40 52h40l-6 26H46z" fill="#fff"/><circle cx="50" cy="40" r="4" fill="#d1c4e9"/><circle cx="70" cy="40" r="4" fill="#d1c4e9"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Baby</div>
+    <h3>Kiss Kids Diapers</h3>
+    <div class="pc-one">10-pack bag</div>
+    <div class="pc-row"><div class="pc-price" id="pp-kisskids">₦17,500</div>
+    <button class="pc-add" onclick="kAdd('kisskids')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Household" id="pc-carla">
+  <div class="pc-img"><img id="pi-carla" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/12/6904024/1.jpg?6364" alt="Carla Toilet Tissue Single roll" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#eceff1"/><ellipse cx="44" cy="44" rx="16" ry="6" fill="#fff" stroke="#b0bec5" stroke-width="2"/><path d="M28 44v40a16 6 0 0 0 32 0V44" fill="#fff" stroke="#b0bec5" stroke-width="2"/><ellipse cx="44" cy="44" rx="5" ry="2" fill="#b0bec5"/><ellipse cx="78" cy="54" rx="16" ry="6" fill="#fff" stroke="#b0bec5" stroke-width="2"/><path d="M62 54v38a16 6 0 0 0 32 0V54" fill="#fff" stroke="#b0bec5" stroke-width="2"/><ellipse cx="78" cy="54" rx="5" ry="2" fill="#b0bec5"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Household</div>
+    <h3>Carla Toilet Tissue</h3>
+    <select class="pc-size" aria-label="Size for Carla Toilet Tissue" onchange="kShowPrice('carla',this.value)"><option value="0">Single roll — ₦1,380</option><option value="1">24 rolls — ₦35,000</option><option value="2">48 rolls — ₦65,900</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-carla">₦1,380</div>
+    <button class="pc-add" onclick="kAdd('carla')">Add to basket</button></div>
+  </div>
+</div>
+<div class="pc" data-cat="Household" id="pc-rosebelle">
+  <div class="pc-img"><img id="pi-rosebelle" src="https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/42/7133024/1.jpg?2843" alt="Rose Belle Serviette 1 pack" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="120" height="120" rx="14" fill="#fdecf3"/><rect x="26" y="40" width="68" height="48" rx="6" fill="#ec407a"/><path d="M40 40l20-16 20 16" fill="#fff" stroke="#f8bbd0" stroke-width="2"/><rect x="36" y="56" width="48" height="16" rx="3" fill="#fff"/></svg></div>
+  <div class="pc-body">
+    <div class="pc-cat">Household</div>
+    <h3>Rose Belle Serviette</h3>
+    <select class="pc-size" aria-label="Size for Rose Belle Serviette" onchange="kShowPrice('rosebelle',this.value)"><option value="0">1 pack — ₦1,030</option><option value="1">10 packs — ₦10,299</option></select>
+    <div class="pc-row"><div class="pc-price" id="pp-rosebelle">₦1,030</div>
+    <button class="pc-add" onclick="kAdd('rosebelle')">Add to basket</button></div>
+  </div>
+</div>
+  </div>
+  <p class="shop-note">Prices are in Naira and exclude delivery. Prices may change without notice; we always confirm the final price before you pay.<br>Can't find an item? Use our <a href="#shopping" style="color:var(--navy);font-weight:700">Personal Shopping</a> service and we will get it for you.</p>
+</section>
+
+<!-- HOW TO BUY -->
+<section class="howbuy" id="how-to-buy">
+  <div class="section-header">
+    <div class="section-tag">How to Buy</div>
+    <h2>Ordering Is Simple</h2>
+    <p>Here is exactly how to buy from KengaOmega Ventures.</p>
+  </div>
+  <div class="hb-grid">
+    <div class="hb"><div class="n">1</div><h3>Choose your products</h3><p>Browse the <a href="#shop" style="color:var(--navy);font-weight:700">Shop</a>, pick a size, and tap <b>Add to basket</b>. Change quantities in your basket at any time.</p></div>
+    <div class="hb"><div class="n">2</div><h3>Send your order</h3><p>Open your basket, enter your name, phone number and delivery address, then tap <b>Send Order on WhatsApp</b>. Your full order list and total are sent to us automatically.</p></div>
+    <div class="hb"><div class="n">3</div><h3>We confirm</h3><p>Within 24 hours we confirm that your items are available and send you the delivery fee and the final amount to pay.</p></div>
+    <div class="hb"><div class="n">4</div><h3>Make payment</h3><p>Pay the confirmed amount using any of the payment options below. We send you a receipt once payment is received.</p></div>
+    <div class="hb"><div class="n">5</div><h3>Receive your items</h3><p>We pack your order and deliver it to your address, or you can collect it from our shop.</p></div>
+  </div>
+  <div class="hb-pay">
+    <div><h4>💳 Payment options</h4><p>Bank transfer to the KengaOmega Ventures business account (details sent with your order confirmation), or cash when you collect from our shop. Secure online card payment is coming soon.</p></div>
+    <div><h4>🚚 Delivery</h4><p>Delivery fees depend on your location and are confirmed before you pay. Bulk purchases attract discounts.</p></div>
+    <div><h4>↩️ Returns & refunds</h4><p>Report a damaged or wrong item within 24 hours of delivery for a replacement or refund. See our <a href="legal.html#refund" style="color:var(--gold)">Refund Policy</a>.</p></div>
+  </div>
+</section>
+
+
+<!-- KALEIDOSCOPEMUN -->
+<section class="mun" id="mun">
+  <div class="section-header">
+    <div class="section-tag">KaleidoscopeMUN</div>
+    <h2>Model United Nations Programmes</h2>
+    <p>KaleidoscopeMUN is a youth leadership and Model United Nations initiative for secondary school students across Nigeria, run by KengaOmega Ventures.</p>
+  </div>
+  <div class="mun-grid">
+    <div class="mun-card">
+      <div class="tag">Conference · Late July 2027 · Lagos</div>
+      <h3>KaleidoscopeMUN 2027 Conference</h3>
+      <p>A two-day, non-residential conference for students in Years 9–13, held at Meadow Hall School, Lekki.</p>
+      <ul class="mun-fees">
+        <li><span>Early bird delegate fee</span><b>₦150,000</b></li>
+        <li><span>Standard delegate fee</span><b>₦200,000</b></li>
+        <li><span>Late delegate fee</span><b>₦250,000</b></li>
+      </ul>
+      <p><b>How to register and pay:</b> send us the delegate's name, school and year group. We confirm the place and the fee that applies, you pay by bank transfer to the KengaOmega Ventures business account, and we send a receipt and confirmation of registration.</p>
+      <a class="mun-btn" href="https://wa.me/2348037011660?text=Hello%20KengaOmega%20Ventures%2C%20I%20would%20like%20to%20register%20a%20delegate%20for%20KaleidoscopeMUN%202027." target="_blank">Register a delegate →</a>
+    </div>
+    <div class="mun-card">
+      <div class="tag">Online · 12–16 February 2027</div>
+      <h3>KaleidoscopeMUN Online Programme</h3>
+      <p>A five-day online MUN programme for secondary school students.</p>
+      <p><b>How to register and pay:</b> registration and payment for the online programme are completed on the myMUN platform, which handles the fees. The programme's terms and conditions are published there.</p>
+      <a class="mun-btn" href="https://claude.ai/artifact/6CEFTU3RpmLfYmP8Nsp6e3" target="_blank">Visit KaleidoscopeMUN →</a>
+    </div>
+  </div>
+</section>
+
 <!-- ESSENTIALS -->
 <section class="essentials" id="essentials">
   <div class="section-header">
@@ -251,7 +550,7 @@ footer{background:var(--navydark);padding:50px 5% 24px;}
     <div class="en-icon">🛍️</div>
     <div style="flex:1">
       <h3>Ready to Order?</h3>
-      <p>WhatsApp us your shopping list and we will sort the rest. Bulk purchases attract discounts. Delivery charges apply based on location. Special orders can be arranged on request.</p>
+      <p>Browse our Shop and send your basket in one tap, or WhatsApp us your shopping list and we will sort the rest. Bulk purchases attract discounts. Delivery charges apply based on location. Special orders can be arranged on request.</p>
     </div>
     <a href="https://wa.me/2348037011660?text=Hello%20KengaOmega%20Ventures%2C%20I%20would%20like%20to%20order%20some%20products." target="_blank">WhatsApp Us 💬</a>
   </div>
@@ -351,6 +650,23 @@ footer{background:var(--navydark);padding:50px 5% 24px;}
   </div>
 </footer>
 
+
+<!-- BASKET -->
+<button class="k-fab" id="kFab" onclick="kOpen()">🛒 Basket · <span id="kFabTxt">0</span></button>
+<div class="k-ov" id="kOv" onclick="kClose()"></div>
+<aside class="k-drawer" id="kDrawer" aria-label="Your basket">
+  <div class="k-head"><h3>🛒 Your Basket</h3><button class="k-x" onclick="kClose()" aria-label="Close basket">×</button></div>
+  <div class="k-items" id="kItems"></div>
+  <div class="k-foot">
+    <div class="k-sum"><span>Subtotal</span><span id="kTotal">₦0</span></div>
+    <div class="k-small">Delivery fee is confirmed on WhatsApp before you pay.</div>
+    <input id="kName" placeholder="Your name *" autocomplete="name">
+    <input id="kPhone" placeholder="Phone number *" autocomplete="tel" inputmode="tel">
+    <textarea id="kAddr" rows="2" placeholder="Delivery address (or write 'Pick up from shop') *"></textarea>
+    <button class="k-send" onclick="kSend()">💬 Send Order on WhatsApp</button>
+  </div>
+</aside>
+
 <script>
 function toggleMenu(){
   document.getElementById('mobileMenu').classList.toggle('open');
@@ -389,6 +705,46 @@ window.addEventListener('scroll',()=>{
   const nav=document.querySelector('nav');
   nav.style.boxShadow=window.scrollY>20?'0 4px 30px rgba(0,0,0,.4)':'0 2px 20px rgba(0,0,0,.3)';
 });
+
+// ---------- SHOP & BASKET ----------
+const KP = {"rice": {"n": "Big Bull Rice", "v": [{"s": "5kg", "p": 9092, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/37/3810993/1.jpg?1084"}, {"s": "10kg", "p": 15766, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/93/9700993/1.jpg?4192"}]}, "poweroil": {"n": "Power Oil", "v": [{"s": "1.4L", "p": 6812, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/76/1450024/1.jpg?5741"}, {"s": "2.6L", "p": 11775, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/86/1450024/1.jpg?5511"}]}, "knorr": {"n": "Knorr Chicken Seasoning Cubes", "v": [{"s": "50 × 8g pack", "p": 1880, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/69/262389/1.jpg?3953"}, {"s": "Carton – 14 packs", "p": 27050, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/57/2916821/1.jpg?3854"}]}, "milo": {"n": "Milo", "v": [{"s": "20g sachet", "p": 190, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/21/924809/1.jpg?7866"}, {"s": "20g × 200 sachets", "p": 37499, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/21/924809/1.jpg?7866"}]}, "vivadet": {"n": "Viva Detergent", "v": [{"s": "800g", "p": 1985, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/96/8424914/1.jpg?7564"}, {"s": "1.7kg", "p": 4175, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/37/8424914/1.jpg?7168"}]}, "vivabar": {"n": "Viva Bar Soap", "v": [{"s": "250g Ankara", "p": 640, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/85/8424914/1.jpg?8001"}, {"s": "250g Lemon", "p": 760, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/75/8424914/1.jpg?4936"}]}, "mamalemon": {"n": "Mama Lemon Dishwashing Liquid", "v": [{"s": "1100ml", "p": 3880, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/89/3552024/1.jpg?3389"}, {"s": "1100ml × 12", "p": 46500, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/64/3452024/1.jpg?3209"}]}, "vivadish": {"n": "Viva Dishwashing Liquid", "v": [{"s": "300ml", "p": 755, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/34/8424914/1.jpg?2217"}, {"s": "1000ml", "p": 2400, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/43/8424914/1.jpg?7485"}]}, "harpic": {"n": "Harpic Toilet Cleaner", "v": [{"s": "450ml", "p": 6500, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/64/181729/1.jpg?8345"}]}, "hypo": {"n": "Hypo Toilet Cleaner", "v": [{"s": "450ml × 2", "p": 9999, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/25/1135814/1.jpg?8306"}]}, "closeup": {"n": "Close-Up Toothpaste", "v": [{"s": "130g", "p": 975, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/32/416689/1.jpg?3424"}, {"s": "175g", "p": 1150, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/85/1070104/1.jpg?8892"}]}, "pepsodent": {"n": "Pepsodent Toothpaste", "v": [{"s": "130g", "p": 1070, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/21/316248/1.jpg?5376"}, {"s": "130g × 2", "p": 2130, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/36/852389/1.jpg?5456"}]}, "premier": {"n": "Premier Soap", "v": [{"s": "55g", "p": 240, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/95/2837914/1.jpg?6080"}]}, "kisskids": {"n": "Kiss Kids Diapers", "v": [{"s": "10-pack bag", "p": 17500, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/66/2544862/1.jpg?3174"}]}, "carla": {"n": "Carla Toilet Tissue", "v": [{"s": "Single roll", "p": 1380, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/12/6904024/1.jpg?6364"}, {"s": "24 rolls", "p": 35000, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/48/9139142/1.jpg?3979"}, {"s": "48 rolls", "p": 65900, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/48/9139142/1.jpg?3979"}]}, "rosebelle": {"n": "Rose Belle Serviette", "v": [{"s": "1 pack", "p": 1030, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/42/7133024/1.jpg?2843"}, {"s": "10 packs", "p": 10299, "i": "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/49/3856914/1.jpg?4232"}]}};
+let KB = [];
+try { KB = JSON.parse(localStorage.getItem('kBasket')||'[]').filter(i=>KP[i.id]&&KP[i.id].v[i.v]); } catch(e) { KB = []; }
+const kN = x => '₦' + x.toLocaleString('en-NG');
+function kSave(){ try{ localStorage.setItem('kBasket', JSON.stringify(KB)); }catch(e){} }
+function kShowPrice(id,v){ const x=KP[id].v[v]; document.getElementById('pp-'+id).textContent = kN(x.p); const im=document.getElementById('pi-'+id); if(im&&x.i){ im.src=x.i; im.alt=KP[id].n+' '+x.s; } }
+function kFilter(c,b){ document.querySelectorAll('.sf').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  document.querySelectorAll('.pc').forEach(p=>p.style.display=(c==='all'||p.dataset.cat===c)?'':'none'); }
+function kAdd(id){
+  const s = document.querySelector('#pc-'+id+' .pc-size'); const v = s ? +s.value : 0;
+  const it = KB.find(i=>i.id===id&&i.v===v); if(it) it.q++; else KB.push({id,v,q:1});
+  kSave(); kRender();
+  const b = document.querySelector('#pc-'+id+' .pc-add'); b.textContent='✓ Added'; b.classList.add('done');
+  setTimeout(()=>{ b.textContent='Add to basket'; b.classList.remove('done'); },1200);
+}
+function kQty(k,d){ KB[k].q += d; if(KB[k].q<=0) KB.splice(k,1); kSave(); kRender(); }
+function kTot(){ return KB.reduce((s,i)=>s+KP[i.id].v[i.v].p*i.q,0); }
+function kRender(){
+  const n = KB.reduce((s,i)=>s+i.q,0);
+  document.getElementById('kFab').classList.toggle('show', n>0);
+  document.getElementById('kFabTxt').textContent = n + ' item' + (n===1?'':'s') + ' · ' + kN(kTot());
+  document.getElementById('kTotal').textContent = kN(kTot());
+  document.getElementById('kItems').innerHTML = KB.length ? KB.map((i,k)=>{ const p=KP[i.id], v=p.v[i.v];
+    return `<div class="k-it"><div class="t"><b>${p.n}</b>${v.s} · ${kN(v.p)}</div><div class="k-q"><button onclick="kQty(${k},-1)" aria-label="Less">−</button><span>${i.q}</span><button onclick="kQty(${k},1)" aria-label="More">+</button></div><div class="k-lt">${kN(v.p*i.q)}</div></div>`; }).join('')
+    : '<div class="k-empty">Your basket is empty.<br>Add products from the Shop.</div>';
+}
+function kOpen(){ document.getElementById('kDrawer').classList.add('open'); document.getElementById('kOv').classList.add('open'); }
+function kClose(){ document.getElementById('kDrawer').classList.remove('open'); document.getElementById('kOv').classList.remove('open'); }
+function kSend(){
+  if(!KB.length){ alert('Your basket is empty.'); return; }
+  const nm=document.getElementById('kName').value.trim(), ph=document.getElementById('kPhone').value.trim(), ad=document.getElementById('kAddr').value.trim();
+  if(!nm||!ph||!ad){ alert('Please enter your name, phone number and delivery address.'); return; }
+  let m = 'Hello KengaOmega Ventures, I would like to place an order:\n\n';
+  KB.forEach((i,k)=>{ const p=KP[i.id], v=p.v[i.v]; m += `${k+1}. ${p.n} (${v.s}) x ${i.q} = ${kN(v.p*i.q)}\n`; });
+  m += `\nSubtotal: ${kN(kTot())} (delivery fee to be confirmed)\n\nName: ${nm}\nPhone: ${ph}\nDelivery address: ${ad}`;
+  window.open('https://wa.me/2348037011660?text=' + encodeURIComponent(m), '_blank');
+}
+kRender();
 </script>
 </body>
 </html>
